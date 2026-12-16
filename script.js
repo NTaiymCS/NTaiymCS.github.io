@@ -1,349 +1,63 @@
-// Portfolio Visitor Notifications
+const photos = [
+    ['8309', 'Museum day', 'Pokemon fossil exhibit'],
+    ['8301', 'Making friends', 'Holding a blue and gold macaw'],
+    ['profile', 'Chicago', 'By the Chicago River'],
+    ['8298', 'Run club', 'A group run beside the park'],
+    ['8297', 'Flower power', 'Holding my cat in a sunflower collar'],
+    ['8306', 'Live music', 'Me and my mom'],
+    ['8300', 'Game night', 'A celebration with friends'],
+    ['8302', 'Thrifting day', 'Carrying furniture down the sidewalk'],
+    ['8303', 'Old Halloween', 'A old Halloween costume'],
+    ['8304', 'Vet Visit', 'Noona on a scale'],
+    ['8305', 'Window seat', 'Flea looking out a car window'],
+    ['8310', 'A quiet minute', 'Studying at a coffee shot'],
+    ['8311', 'From the family album', 'Me as a baby smiling at the camera'],
+    ['8312', 'At the gallery', 'Standing in front of a framed poster'],
+    ['8313', 'A good time', 'Friends being silly']
+];
+let current = 0;
+const get = id => document.getElementById(id);
+const modal = document.querySelector('dialog');
 
-function trackPortfolioVisit() {
-
-    const VISITOR_ALERT_URL =
-        "https://portfolio-visitor-alert.ntaiymcs.workers.dev";
-
-
-    // Ignore visits when opening the local HTML file
-
-    if (window.location.protocol === "file:") {
-        return;
-    }
-
-
-    const visitData = {
-
-        page: window.location.pathname,
-
-        referrer:
-            document.referrer || "Direct visit",
-
-        screen:
-            `${window.innerWidth}x${window.innerHeight}`,
-
-        language:
-            navigator.language || "Unknown",
-
-        timezone:
-            Intl.DateTimeFormat()
-                .resolvedOptions()
-                .timeZone || "Unknown"
-
-    };
-
-
-    fetch(VISITOR_ALERT_URL, {
-
-        method: "POST",
-
-        headers: {
-            "Content-Type": "application/json"
-        },
-
-        body: JSON.stringify(visitData),
-
-        keepalive: true
-
-    }).catch(() => {
-        // Allow the website to continue if the request fails.
-    });
-
+function show(index) {
+    current = (index + photos.length) % photos.length;
+    const [name, title, alt] = photos[current];
+    const ext = ['8303', '8310', '8312', '8313'].includes(name) ? 'PNG' : 'jpg';
+    get('photo').src = name === 'profile' ? 'assets/profile.jpg' : 'pics/IMG_' + name + '.' + ext;
+    get('photo').alt = alt;
+    get('caption').textContent = title;
+    get('count').textContent = (current + 1) + ' / ' + photos.length;
+    if (modal.open) enlarge();
 }
 
-
-trackPortfolioVisit();
-
-
-// Photo Slideshow
-
-const slides = document.querySelectorAll(".photo-slide");
-
-const slideDots = document.getElementById("slideDots");
-
-let currentSlide = 0;
-
-
-// Display Selected Photo
-
-function showSlide(index) {
-
-    if (slides.length === 0) {
-        return;
-    }
-
-
-    slides.forEach(function (slide, i) {
-
-        slide.classList.toggle(
-            "active",
-            i === index
-        );
-
-    });
-
-
-    // Update active navigation dot
-
-    if (slideDots) {
-
-        const dots = slideDots.querySelectorAll(
-            ".slide-dot"
-        );
-
-
-        dots.forEach(function (dot, i) {
-
-            dot.classList.toggle(
-                "active",
-                i === index
-            );
-
-        });
-
-    }
-
+function enlarge() {
+    get('large').src = get('photo').src;
+    get('large').alt = get('photo').alt;
+    if (!modal.open) modal.showModal();
 }
-
-
-// Create Slideshow Navigation Dots
-
-function createSlideDots() {
-
-    if (!slideDots || slides.length === 0) {
-        return;
-    }
-
-
-    slides.forEach(function (slide, index) {
-
-        const dot = document.createElement("button");
-
-        dot.type = "button";
-
-        dot.className = "slide-dot";
-
-
-        dot.setAttribute(
-            "aria-label",
-            `Go to photo ${index + 1}`
-        );
-
-
-        dot.addEventListener("click", function () {
-
-            currentSlide = index;
-
-            showSlide(currentSlide);
-
-        });
-
-
-        slideDots.appendChild(dot);
-
-    });
-
-}
-
-
-// Next Photo
-
-function nextSlide() {
-
-    if (slides.length === 0) {
-        return;
-    }
-
-
-    currentSlide++;
-
-
-    if (currentSlide >= slides.length) {
-
-        currentSlide = 0;
-
-    }
-
-
-    showSlide(currentSlide);
-
-}
-
-
-// Previous Photo
-
-function previousSlide() {
-
-    if (slides.length === 0) {
-        return;
-    }
-
-
-    currentSlide--;
-
-
-    if (currentSlide < 0) {
-
-        currentSlide = slides.length - 1;
-
-    }
-
-
-    showSlide(currentSlide);
-
-}
-
-
-// Initialize Slideshow
-
-createSlideDots();
-
-showSlide(currentSlide);
-
-
-// Automatically Change Photos Every 5 Seconds
-
-if (slides.length > 1) {
-
-    setInterval(nextSlide, 5000);
-
-}
-
-
-// Keyboard Navigation
-
-document.addEventListener("keydown", function (event) {
-
-    if (event.key === "ArrowRight") {
-
-        nextSlide();
-
-    }
-
-
-    if (event.key === "ArrowLeft") {
-
-        previousSlide();
-
-    }
-
+get('prev').onclick = () => show(current - 1);
+get('next').onclick = () => show(current + 1);
+get('enlarge').onclick = enlarge;
+get('close').onclick = () => modal.close();
+document.addEventListener('keydown', event => {
+    if (!modal.open && !event.target.closest('.gallery')) return;
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
 });
-
-
-// Smooth Scrolling
-
-const navigationLinks = document.querySelectorAll(
-    'a[href^="#"]'
-);
-
-
-navigationLinks.forEach(function (link) {
-
-    link.addEventListener("click", function (event) {
-
-        const targetId = link.getAttribute("href");
-
-
-        if (targetId === "#") {
-            return;
-        }
-
-
-        const target = document.querySelector(targetId);
-
-
-        if (target) {
-
-            event.preventDefault();
-
-
-            target.scrollIntoView({
-
-                behavior: "smooth",
-
-                block: "start"
-
-            });
-
-        }
-
+for (const image of [get('photo'), get('large')]) {
+    let start;
+    image.addEventListener('touchstart', e => {
+        start = e.touches[0];
+    }, {
+        passive: true
     });
-
-});
-
-
-// Highlight Active Navigation Section
-
-const sections = document.querySelectorAll(
-    "section[id]"
-);
-
-
-const navLinks = document.querySelectorAll(
-    'header a[href^="#"]'
-);
-
-
-window.addEventListener("scroll", function () {
-
-    let currentSection = "";
-
-
-    sections.forEach(function (section) {
-
-        const sectionTop = section.offsetTop - 150;
-
-        const sectionHeight = section.offsetHeight;
-
-
-        if (
-
-            window.scrollY >= sectionTop &&
-
-            window.scrollY < sectionTop + sectionHeight
-
-        ) {
-
-            currentSection = section.getAttribute("id");
-
-        }
-
+    image.addEventListener('touchend', e => {
+        if (!start) return;
+        const end = e.changedTouches[0],
+            dx = end.clientX - start.clientX;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) show(current + (dx < 0 ? 1 : -1));
+        start = null;
+    }, {
+        passive: true
     });
-
-
-    navLinks.forEach(function (link) {
-
-        link.classList.remove("active");
-
-
-        if (
-
-            link.getAttribute("href") ===
-            `#${currentSection}`
-
-        ) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-});
-
-
-// Handle Missing Images
-
-const images = document.querySelectorAll("img");
-
-
-images.forEach(function (image) {
-
-    image.addEventListener("error", function () {
-
-        image.style.display = "none";
-
-    });
-
-});
+}

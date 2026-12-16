@@ -1,108 +1,2785 @@
-<style>
-</style>
-<canvas aria-hidden="true"></canvas>
-<header><strong>Hala <b lang="ar">هالة</b></strong><button onclick="info.showModal()">How it works</button></header>
-<form id="chart">
-<h1>Your birth chart</h1>
-<div class="row"><div><label for="dob">Birth date</label><input id="dob" type="date" required min="1900-01-01"></div><div><label for="clock">Birth time</label><input type="time" id="clock" required></div></div>
-<label><input type="checkbox" id="unknown"> I don’t know my birth time</label>
-<label for="zone">Birth time zone</label><select id="zone"></select>
-<button class="submit">Get my reading</button>
-<aside>Your birth details stay in this tab.</aside>
-<footer><a href="https://ntaiymcs.github.io/">Nan Taiym · Portfolio</a><span lang="ar">منازل القمر</span></footer>
-<dialog id="info"><h2>Inside Hala</h2><p>Arabic sky watchers named 28 stations along the Moon’s path, called منازل القمر. Hala uses a modern approximation, dividing the tropical zodiac into 28 equal parts starting at Aries. These differ from the original star groups.</p><p>Choose the time zone of your birthplace. Your browser applies historical clock changes. Hala estimates the Sun and Moon’s positions from Earth’s center. Positions near a boundary can fall on either side.</p><p>This is a short chart without houses or a rising sign. The interpretations are original writing for reflection, not scientific predictions.</p><a href="https://ismi.mpiwg-berlin.mpg.de/static/resources/Muiniyya_2020_vol2/010-Muiniyya-vol2-book-2-ch3_EN.pdf#page=8" target="_blank" rel="noopener">Historical list of mansions</a><button class="submit" onclick="info.close()">Close</button></dialog>
-<script>
-const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),tau=Math.PI*2;
-function paint(){
-let w=canvas.clientWidth,h=canvas.clientHeight,m=w<=800,d=Math.min(devicePixelRatio,2),x=w*(m?.5:.275),y=m?Math.min(w*.37,175)+61:h*.47,r=m?Math.min(w*.185,88):Math.min(w*.115,h*.19),seed=82;
-canvas.width=w*d;canvas.height=h*d;c.scale(d,d)
-function rand(){seed=seed*16807%2147483647;return seed/2147483647}
-function disc(a,b,s,color,line=0){c.beginPath();c.arc(a,b,s,0,tau);if(line){c.strokeStyle=color;c.lineWidth=line;c.stroke()}else{c.fillStyle=color;c.fill()}}
-let glow=c.createRadialGradient(x,y,0,x,y,r*3.3);['#ffda9d','#ab7564','#52435a','#26324b','#10192c'].forEach((v,i)=>glow.addColorStop([0,.25,.42,.64,1][i],v));c.fillStyle=glow;c.fillRect(0,0,w,h)
-for(let i=0;i<w*h/640;i++){let a=rand()*w,b=rand()*h;if(a>w*.515&&!m)continue;disc(a,b,rand()**4*1.25+.25,'#fff1cb99')}
-for(let k of [1.08,1.16,1.52,1.58,1.92])disc(x,y,k*r,'#ffda9a99',.65)
-for(let i=0;i<168;i++){let t=i*tau/168,a=Math.cos(t),b=Math.sin(t);c.beginPath();c.moveTo(x+a*r*1.16,y+b*r*1.16);let l=r*(i%6?1.2:1.51);c.lineTo(x+a*l,y+b*l);c.stroke();if(i%6===0)disc(x+a*r*1.55,y+b*r*1.55,r*.017,'#ffda9a')}
-for(let i=0;i<8;i++){c.save();c.translate(x+r*1.92*Math.cos(i*tau/8),y+r*1.92*Math.sin(i*tau/8));c.fillStyle='#ffdda5';c.beginPath();for(let j=0;j<8;j++){let l=r*(j%2?.018:.08);c.lineTo(l*Math.cos(j*tau/8),l*Math.sin(j*tau/8))}c.fill();c.restore()}
-disc(x,y,r,'#ffdfaa');c.save();c.beginPath();c.arc(x,y,r,0,tau);c.clip()
-for(let i=0;i<3400;i++){let a=rand()*2-1,b=rand()*2-1;disc(x+a*r,y+b*r,r*rand()**4*.12,Math.sin(7*a+3*b)+Math.cos(b*9-a*4)+a>.6?'#994e3020':'#ffffed12')}
-c.restore()
-for(let k=0;k<6;k++){let f=0;c.beginPath();c.moveTo(0,h);for(let a=0;a<=w;a++){f=f*.96+rand()*3-1.5;let t=a/w;c.lineTo(a,y+r*(1.46+k*.27+.23*Math.sin(14*t+k*2)+.13*Math.cos(29*t+k)-Math.abs(a-x)/w*1.1)+f)}c.lineTo(w,h);c.fillStyle=['#926c65','#695565','#44435c','#303850','#1d2b42','#0e182a'][k];c.fill()}
-let fade=m?c.createLinearGradient(0,y+r*1.15,0,y+r*2.1):c.createLinearGradient(w*.36,0,w*.56,0);fade.addColorStop(0,'#10192c00');fade.addColorStop(1,'#10192c');c.fillStyle=fade;c.fillRect(0,0,w,h)
-let pix=c.getImageData(0,0,canvas.width,canvas.height);for(let i=0;i<pix.data.length;i+=4){let v=(rand()-.5)*15;for(let j=0;j<3;j++)pix.data[i+j]+=v}c.putImageData(pix,0,0)
-}
-paint();onresize=paint
-const names='Ash-Sharatayn|Al-Butayn|Ath-Thurayya|Ad-Dabaran|Al-Haq’a|Al-Han’a|Adh-Dhira’|An-Nathra|At-Tarf|Al-Jabha|Az-Zubra|As-Sarfa|Al-Awwa|As-Simak|Al-Ghafr|Az-Zubana|Al-Iklil|Al-Qalb|Ash-Shawla|An-Na’a’im|Al-Balda|Sa’d adh-Dhabih|Sa’d Bula’|Sa’d as-Su’ud|Sa’d al-Akhbiya|Al-Fargh al-Muqaddam|Al-Fargh al-Mu’akhkhar|Ar-Risha'.split('|')
-const arabic='الشرطان|البطين|الثريا|الدبران|الهقعة|الهنعة|الذراع|النثرة|الطرف|الجبهة|الزبرة|الصرفة|العواء|السماك|الغفر|الزبانا|الإكليل|القلب|الشولة|النعائم|البلدة|سعد الذابح|سعد بلع|سعد السعود|سعد الأخبية|الفرغ المقدم|الفرغ المؤخر|الرشاء'.split('|')
-const notes=[
-'You tend to make the first move. When a friend floats a trip, you’re already looking at dates. Leave a little room for someone else to decide where you go.',
-'You like to keep a new idea to yourself until it can stand up to questions. Who would you trust with the rough draft?',
-'You remember which two people at dinner should meet. You may be so busy making introductions that you forget to join the conversation.',
-'Once something catches your attention, you can follow it for years. Occasionally ask yourself whether the chase still feels good.',
-'You can see the finished version of a project before you start. Showing someone the messy middle might make it easier to finish.',
-'A familiar voice can settle you faster than advice. When you call someone after a long day, tell them if you just want company.',
-'You feel close to people when you’re doing something together. A long drive or a shared errand can open a conversation you’ve been putting off.',
-'You pick up on a shift in tone quickly. Before you spend an evening replaying a message, ask what the other person meant.',
-'You notice who goes quiet in a group. A small check-in later may mean more than drawing attention to them in the moment.',
-'You’re comfortable speaking for a group. When the stakes are personal, try saying what you want before finding a compromise.',
-'People may rely on you to keep things moving. If you’re tired of being the organizer, let someone else choose the next date and place.',
-'You can tell when a chapter is ending. Sometimes you start arranging the next one before anyone knows you’re leaving.',
-'You have an ear for what goes unsaid. Give people a chance to surprise you by asking an open question.',
-'You like to get good at one thing at a time. The people you admire most might enjoy seeing what you’re learning.',
-'Privacy comes naturally to you. Someone close may need a small sign that you’re still there when you take time alone.',
-'You keep track of who gives and who receives. When the balance feels off, ask for one specific thing you’ve been missing.',
-'You make occasions feel special by remembering the details. Let someone know which small traditions matter to you, too.',
-'You’d often prefer one honest conversation to a room full of easy company. Some people need a few ordinary afternoons to get there.',
-'You can find exactly the words that will end an argument. Give yourself a minute to decide how you want the next conversation to begin.',
-'You come alive when there’s a plan on the calendar. Think about which part you look forward to most and make it a weekly habit.',
-'You need stretches of unclaimed time to hear yourself think. Protect one evening before the week fills up.',
-'You’ll put your own plans aside for someone you love. Notice which favors you’re still thinking about days later.',
-'You often need to sleep on a difficult exchange. Saying when you’ll come back to it can make that pause easier for both of you.',
-'You’re quick to share a good lead. Think of the last opportunity you passed along and whether you wanted it for yourself.',
-'Your closest friendships often grow in quiet, familiar places. Inviting someone into your routine can say more than a big gesture.',
-'You enjoy getting a group started. Decide early which part you actually want to keep doing once everyone is on board.',
-'You remember the loose ends that others miss. Ask which ones still matter before spending your weekend tying them up.',
-'You often spot a connection between two things that seem unrelated. Walk someone through how you got there. They might see the next step.'
-]
-const signs='Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces'.split(' ')
-const sunText='take the lead when a decision is overdue|build something you can rely on|learn by talking through several possibilities|create a sense of home wherever you land|put your own unmistakable stamp on a project|make everyday things run more smoothly|find common ground between strong opinions|dig into the question everyone else avoids|seek out experiences that change your mind|turn a distant goal into a practical plan|question rules that have outlived their purpose|give shape to a feeling through imagination'.split('|')
-const moonText='a chance to act on your feelings|a familiar routine and physical comfort|a conversation that helps you sort things out|time with someone who knows your history|warm, specific appreciation|one small problem you can solve|a calm exchange with someone you trust|privacy until you’re ready to be honest|a change of scenery|a clear plan for tomorrow|some distance to think for yourself|music and uninterrupted time to drift'.split('|')
-function sky(ms){
-const t=(ms/86400000-10957.5)/36525,s=a=>Math.sin(a*Math.PI/180),norm=a=>(a%360+360)%360
-let L=218.31645+481267.88123*t-.00158*t*t,M=134.9634+477198.8675*t+.00874*t*t,D=297.85019+445267.1114*t-.00188*t*t,A=357.52911+35999.05029*t,F=93.2721+483202.01752*t
-let moon=norm(L+6.289*s(M)+1.274*s(2*D-M)+.658*s(2*D)+.214*s(2*M)-.186*s(A)-.114*s(2*F)+.059*s(2*D-2*M)+.057*s(2*D-A-M)+.053*s(2*D+M)+.046*s(2*D-A)+.041*s(M-A)-.035*s(D)-.03*s(M+A)+.015*s(2*D-2*F)-.012*s(2*F+M)+.011*s(2*F-M))
-let sun=norm(280.46646+36000.76983*t+1.9146*s(A)+.02*s(2*A)-.0057)
-return [Math.floor(moon*28/360),Math.floor(sun/30),Math.floor(moon/30)]
-}
-function instants(date,time,z){
-let fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),base=Date.parse(date+'T00:00Z'),local=t=>Date.parse(fmt.format(t).replace(' ','T')+'Z')
-let offsets=[...new Set([-24,0,12,24,48].map(h=>{let t=base+h*36e5;return local(t)-t}))]
-let result=[]
-for(let i of time?[Number(time.slice(0,2))*60+Number(time.slice(3))]:Array.from({length:1440},(_,i)=>i)){
-let n=base+i*60000
-for(let o of offsets)if(local(n-o)===n)result.push(n-o)
-}
-return result
-}
-const $=id=>document.getElementById(id)
-let zone=$('zone'),dob=$('dob'),clock=$('clock'),unknown=$('unknown'),form=$('chart'),out=$('reading')
-let here=Intl.DateTimeFormat().resolvedOptions().timeZone
-for(let z of new Set([here,'UTC',...Intl.supportedValuesOf('timeZone')]))zone.add(new Option(z.replaceAll('_',' ').replaceAll('/',' / '),z))
-dob.max=new Date().toLocaleDateString('sv-SE')
-unknown.onchange=()=>{clock.disabled=unknown.checked;dob.setCustomValidity('')}
-form.oninput=()=>dob.setCustomValidity('')
-form.onsubmit=e=>{
-e.preventDefault()
-let times=instants(dob.value,unknown.checked?'':clock.value,zone.value)
-if(!times.length||times[0]>Date.now()){dob.setCustomValidity(times.length?'Choose a birth time in the past.':'This local time was skipped. Check the clock change or time zone.');dob.reportValidity();return}
-let rows=times.map(sky),[mans,suns,moons]=[0,1,2].map(i=>[...new Set(rows.map(r=>r[i]))])
-out.innerHTML='<small>'+new Date(dob.value+'T12:00').toLocaleDateString('en-US',{dateStyle:'long'})+' · Your reading</small>'+
-(unknown.checked||times.length>1?'<p>'+(unknown.checked?'Across this birth date':'The clock repeated this time')+', '+(mans.length>1?'more than one lunar mansion is possible.':'the lunar mansion stays the same.')+' All possible placements from this estimate are shown.</p>':'')+
-mans.map(i=>'<h2>'+names[i]+' <b lang="ar">'+arabic[i]+'</b></h2><em>Lunar mansion '+(i+1)+' of 28</em><p>'+notes[i]+'</p>').join('')+
-suns.map(i=>'<details open><summary>Sun in '+signs[i]+'</summary><p>You tend to '+sunText[i]+'.</p></details>').join('')+
-moons.map(i=>'<details open><summary>Moon in '+signs[i]+'</summary><p>When you feel overwhelmed, you may find comfort in '+moonText[i]+'.</p></details>').join('')+
-'<button class="submit" id="edit">Edit birth details</button><center><button id="reset">Start a new reading</button></center>'
-form.hidden=true;out.hidden=false
-$('edit').onclick=()=>{form.hidden=false;out.hidden=true;dob.focus()}
-$('reset').onclick=()=>{form.reset();clock.disabled=false;$('edit').click();out.replaceChildren()}
-out.scrollIntoView({block:'nearest'})
-}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore your birth chart, planetary placements, astrological houses and Arabic lunar mansion with Hala.">
+
+    <title>Hala | Your Birth Chart</title>
+
+    <style>
+        :root {
+            --background: #10192c;
+            --surface: #192740;
+            --surface-hover: #223451;
+            --border: #485b76;
+            --text: #ede1d1;
+            --muted: #b7c7dd;
+            --gold: #ffda9a;
+            --gold-hover: #ffe7bc;
+            --error: #ffb4aa;
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            color-scheme: dark;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+            a:hover {
+                text-decoration: underline;
+                text-underline-offset: 4px;
+            }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 500;
+            line-height: 1.15;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: clamp(42px, 4.2vw, 72px);
+            letter-spacing: -0.055em;
+        }
+
+        h2 {
+            margin-bottom: 18px;
+            font-size: 32px;
+            letter-spacing: -0.035em;
+        }
+
+        h3 {
+            margin-bottom: 10px;
+            font-size: 21px;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            margin-bottom: 18px;
+        }
+
+        /* Celestial illustration */
+
+        #halaSky {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Layout */
+
+        main {
+            position: relative;
+            z-index: 1;
+            width: 41%;
+            max-width: 680px;
+            margin-left: 54%;
+            padding: 5vh 0 40px;
+        }
+
+        header,
+        footer,
+        .button-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        header {
+            margin-bottom: 7vh;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -1.5px;
+        }
+
+            .brand span {
+                color: var(--gold);
+                font-size: 25px;
+                font-weight: 400;
+            }
+
+        .intro {
+            max-width: 570px;
+            margin-bottom: 36px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Form */
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+            .field-grid > * {
+                min-width: 0;
+            }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        input:not([type="checkbox"]),
+        select {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            min-height: 54px;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            outline: none;
+            background: var(--surface);
+            color: var(--text);
+            transition: border-color 180ms ease, background 180ms ease;
+        }
+
+        input::placeholder {
+            color: #96a8c1;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--gold);
+            background: var(--surface-hover);
+        }
+
+        input:disabled {
+            cursor: not-allowed;
+            opacity: 0.4;
+        }
+
+        input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            margin: 0;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+
+            .checkbox span {
+                font-weight: 400;
+            }
+
+        /* Birthplace search */
+
+        .search-container {
+            position: relative;
+        }
+
+        .suggestions {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            left: 0;
+            z-index: 10;
+            max-height: 280px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: #18263e;
+            box-shadow: 0 16px 35px #00000045;
+        }
+
+            .suggestions:empty {
+                display: none;
+            }
+
+            .suggestions button {
+                display: block;
+                width: 100%;
+                padding: 13px 16px;
+                border: 0;
+                border-bottom: 1px solid #ffffff12;
+                background: transparent;
+                color: var(--text);
+                text-align: left;
+            }
+
+                .suggestions button:last-child {
+                    border-bottom: 0;
+                }
+
+                .suggestions button:hover,
+                .suggestions button:focus,
+                .suggestions button.active {
+                    background: #2b405f;
+                    outline: none;
+                }
+
+                .suggestions button small {
+                    display: block;
+                    color: var(--muted);
+                    font-size: 12px;
+                }
+
+        .search-message {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Buttons */
+
+        .primary {
+            width: 100%;
+            min-height: 56px;
+            padding: 15px 24px;
+            border: 0;
+            border-radius: var(--radius);
+            background: var(--gold);
+            color: #10192c;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 180ms ease, transform 180ms ease;
+        }
+
+            .primary:hover {
+                background: var(--gold-hover);
+                transform: translateY(-2px);
+            }
+
+            .primary:disabled {
+                cursor: wait;
+                opacity: 0.6;
+                transform: none;
+            }
+
+        .secondary {
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: transparent;
+            color: var(--text);
+            font-size: 14px;
+            transition: border-color 180ms ease;
+        }
+
+            .secondary:hover {
+                border-color: var(--gold);
+            }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 4px;
+        }
+
+        .privacy {
+            margin: 16px 0;
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .error {
+            margin: 12px 0;
+            color: var(--error);
+            font-size: 14px;
+        }
+
+        /* Reading */
+
+        .reading-section {
+            margin: 36px 0;
+            padding-top: 32px;
+            border-top: 1px solid #ffffff24;
+        }
+
+            .reading-section p {
+                color: #ced8e8;
+            }
+
+        .reading-intro {
+            margin-bottom: 30px;
+            color: var(--muted);
+        }
+
+        .big-three {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 28px 0;
+        }
+
+        .placement {
+            padding: 18px 14px;
+            border: 1px solid #ffffff24;
+            border-radius: var(--radius);
+            background: #192740aa;
+        }
+
+            .placement small {
+                display: block;
+                margin-bottom: 8px;
+                color: var(--muted);
+                font-size: 13px;
+            }
+
+            .placement strong {
+                display: block;
+                color: var(--gold);
+                font-size: clamp(15px, 1.4vw, 21px);
+                font-weight: 500;
+            }
+
+        .chart-wheel {
+            display: block;
+            width: 100%;
+            max-width: 540px;
+            margin: 30px auto;
+        }
+
+        .mansion {
+            margin: 24px 0;
+            padding: 24px;
+            border: 1px solid #ffda9a45;
+            border-radius: var(--radius);
+            background: #ffda9a08;
+        }
+
+            .mansion .arabic {
+                margin-bottom: 8px;
+                color: var(--gold);
+                font-size: 36px;
+                text-align: left;
+            }
+
+            .mansion h3 {
+                color: var(--gold);
+            }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 13px 8px;
+            border-bottom: 1px solid #ffffff1a;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        td {
+            color: #d5deeb;
+        }
+
+        details {
+            padding: 18px 0;
+            border-bottom: 1px solid #ffffff24;
+        }
+
+        summary {
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        details p {
+            margin: 14px 0 0;
+            color: var(--muted);
+        }
+
+        .button-row {
+            margin: 32px 0;
+        }
+
+        /* Information dialog */
+
+        dialog {
+            width: min(90%, 540px);
+            max-height: 85vh;
+            padding: 32px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--surface);
+            color: var(--text);
+        }
+
+            dialog::backdrop {
+                background: #050b19cc;
+                backdrop-filter: blur(6px);
+            }
+
+            dialog p {
+                color: var(--muted);
+            }
+
+        /* Footer */
+
+        footer {
+            flex-wrap: wrap;
+            margin-top: 48px;
+            padding-top: 22px;
+            border-top: 1px solid #ffffff20;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .credits {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 1000px) {
+            main {
+                width: 45%;
+                margin-left: 51%;
+            }
+
+            .big-three {
+                gap: 8px;
+            }
+
+            .placement {
+                padding: 14px 10px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            #halaSky {
+                position: absolute;
+                height: 720px;
+            }
+
+            main {
+                width: 90%;
+                max-width: 620px;
+                margin: auto;
+                padding: 22px 0 40px;
+            }
+
+            header {
+                margin-bottom: min(77vw, 355px);
+            }
+
+            body.done #halaSky {
+                display: none;
+            }
+
+            body.done header {
+                margin-bottom: 36px;
+            }
+
+            h1 {
+                font-size: 46px;
+            }
+
+            input,
+            select {
+                font-size: 16px;
+            }
+
+            .placement strong {
+                font-size: 17px;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .field-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .brand {
+                font-size: 28px;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .big-three {
+                grid-template-columns: 1fr;
+            }
+
+            .placement {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 16px;
+            }
+
+                .placement small {
+                    margin: 0;
+                }
+
+            .button-row {
+                flex-wrap: wrap;
+            }
+
+            th,
+            td {
+                padding: 10px 5px;
+                font-size: 13px;
+            }
+
+            dialog {
+                padding: 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+
+        @media print {
+            #halaSky,
+            header,
+            footer,
+            form,
+            .button-row,
+            .credits {
+                display: none !important;
+            }
+
+            body,
+            main {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                background: white;
+                color: black;
+            }
+
+                main * {
+                    color: black !important;
+                }
+
+            .chart-wheel {
+                background: #10192c;
+                print-color-adjust: exact;
+            }
+
+            .placement,
+            .mansion,
+            details,
+            tr {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="halaSky" aria-hidden="true"></canvas>
+
+    <main>
+
+        <header>
+            <a class="brand" href="./index.html">
+                Hala
+                <span lang="ar" dir="rtl">هالة</span>
+            </a>
+
+            <button class="secondary"
+                    id="openInfo"
+                    type="button">
+                How it works
+            </button>
+        </header>
+
+        <section id="formSection">
+
+            <h1>Your birth chart</h1>
+
+            <p class="intro">
+                Find your rising sign, explore the twelve houses
+                and meet your Arabic lunar mansion.
+            </p>
+
+            <form id="birthForm" autocomplete="off">
+
+                <div class="field-grid">
+
+                    <div class="field">
+                        <label for="birthDate">Birth date</label>
+
+                        <input type="date"
+                               id="birthDate"
+                               min="1800-01-01"
+                               required>
+                    </div>
+
+                    <div class="field">
+                        <label for="birthTime">
+                            Local birth time
+                        </label>
+
+                        <input type="time"
+                               id="birthTime"
+                               required>
+                    </div>
+
+                </div>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="unknownTime">
+
+                    <span>I don't know my birth time</span>
+                </label>
+
+                <div class="field" id="cityField">
+
+                    <label for="birthplace">Birthplace</label>
+
+                    <div class="search-container">
+
+                        <input type="search"
+                               id="birthplace"
+                               placeholder="Search for a city"
+                               autocomplete="off"
+                               spellcheck="false"
+                               aria-controls="suggestions"
+                               aria-expanded="false"
+                               aria-autocomplete="list"
+                               role="combobox"
+                               required>
+
+                        <div class="suggestions"
+                             id="suggestions"
+                             role="listbox">
+                        </div>
+
+                    </div>
+
+                    <p class="search-message"
+                       id="searchMessage"
+                       aria-live="polite">
+                        Search by city, state or country.
+                    </p>
+
+                </div>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="manualLocation">
+
+                    <span>Enter coordinates manually</span>
+                </label>
+
+                <div class="field-grid"
+                     id="coordinateFields"
+                     hidden>
+
+                    <div class="field">
+                        <label for="latitude">Latitude</label>
+
+                        <input type="number"
+                               id="latitude"
+                               min="-89.9999"
+                               max="89.9999"
+                               step="any"
+                               placeholder="Latitude">
+                    </div>
+
+                    <div class="field">
+                        <label for="longitude">Longitude</label>
+
+                        <input type="number"
+                               id="longitude"
+                               min="-180"
+                               max="180"
+                               step="any"
+                               placeholder="Longitude">
+                    </div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="timezone">
+                        Birthplace time zone
+                    </label>
+
+                    <select id="timezone" required>
+                        <option value="">
+                            Select a time zone
+                        </option>
+                    </select>
+
+                    <p class="search-message">
+                        Automatically selected when you choose a city.
+                    </p>
+
+                </div>
+
+                <div class="field"
+                     id="ambiguousField"
+                     hidden>
+
+                    <label for="timeOccurrence">
+                        Which occurrence of this time?
+                    </label>
+
+                    <select id="timeOccurrence">
+                        <option value="">
+                            Select an occurrence
+                        </option>
+
+                        <option value="0">
+                            First occurrence
+                        </option>
+
+                        <option value="1">
+                            Second occurrence
+                        </option>
+                    </select>
+
+                    <p class="search-message">
+                        The clocks moved backward on this date.
+                    </p>
+
+                </div>
+
+                <p id="formError"
+                   class="error"
+                   role="alert">
+                </p>
+
+                <button type="submit"
+                        class="primary"
+                        id="submitButton">
+                    Get my reading
+                </button>
+
+                <p class="privacy">
+                    Your birth details stay in this tab.
+                </p>
+
+            </form>
+
+        </section>
+
+        <section id="resultSection" hidden>
+
+            <div id="reading"></div>
+
+            <div class="button-row">
+
+                <button class="secondary"
+                        id="editChart"
+                        type="button">
+                    Edit birth details
+                </button>
+
+                <button class="secondary"
+                        id="printChart"
+                        type="button">
+                    Save as PDF
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <a href="../index.html">Nan Taiym</a>
+
+            <span lang="ar" dir="rtl">منازل القمر</span>
+        </footer>
+
+        <p class="credits">
+            Calculations by
+            <a href="https://github.com/cosinekitty/astronomy"
+               target="_blank"
+               rel="noopener">
+                Astronomy Engine
+            </a>.
+            Location data adapted from
+            <a href="https://www.geonames.org/"
+               target="_blank"
+               rel="noopener">
+                GeoNames
+            </a>
+            under
+            <a href="https://creativecommons.org/licenses/by/4.0/"
+               target="_blank"
+               rel="noopener">
+                CC BY 4.0
+            </a>.
+        </p>
+
+    </main>
+
+    <dialog id="infoDialog">
+
+        <h2>How Hala works</h2>
+
+        <p>
+            Your birth chart is a snapshot of the sky at the
+            time and place you were born.
+        </p>
+
+        <h3>Your birth time</h3>
+
+        <p>
+            Your exact birth time helps determine your rising
+            sign, Midheaven and astrological houses.
+        </p>
+
+        <p>
+            If you don't know your birth time, Hala checks
+            placements throughout your birth date and identifies
+            which signs may have changed.
+        </p>
+
+        <h3>Your lunar mansion</h3>
+
+        <p>
+            Arabic lunar astrology divides the Moon's path into
+            28 mansions, known as Manazil al-Qamar.
+        </p>
+
+        <p>
+            Hala uses an equal 28-part division of the tropical
+            zodiac. Historical systems may use different
+            boundaries and reference stars.
+        </p>
+
+        <h3>Your chart</h3>
+
+        <p>
+            Hala uses tropical planetary positions, whole sign
+            houses and mean lunar nodes.
+        </p>
+
+        <p>
+            Astrological interpretations are intended for
+            personal reflection and entertainment.
+        </p>
+
+        <button class="primary"
+                id="closeInfo"
+                type="button">
+            Close
+        </button>
+
+    </dialog>
+
+    <!-- Astronomy library, cities and interpretation data -->
+
+    <script src="./hala-data.js"></script>
+
+    <!-- Celestial landscape -->
+
+    <script>
+                (() => {
+                    const canvas = document.getElementById("halaSky");
+                    const ctx = canvas.getContext("2d");
+
+                    if (!ctx) return;
+
+                    const TAU = Math.PI * 2;
+
+                    function paintSky() {
+                        const width = canvas.clientWidth;
+                        const height = canvas.clientHeight;
+
+                        if (!width || !height) return;
+
+                        const mobile = width <= 800;
+                        const ratio = Math.min(devicePixelRatio || 1, 2);
+
+                        const x = width * (mobile ? 0.5 : 0.275);
+
+                        const y = mobile
+                            ? Math.min(width * 0.37, 175) + 61
+                            : height * 0.47;
+
+                        const radius = mobile
+                            ? Math.min(width * 0.185, 88)
+                            : Math.min(width * 0.115, height * 0.19);
+
+                        canvas.width = width * ratio;
+                        canvas.height = height * ratio;
+
+                        ctx.scale(ratio, ratio);
+
+                        let seed = 82;
+
+                        function random() {
+                            seed = seed * 16807 % 2147483647;
+                            return seed / 2147483647;
+                        }
+
+                        function circle(cx, cy, size, color, line = 0) {
+                            ctx.beginPath();
+                            ctx.arc(cx, cy, size, 0, TAU);
+
+                            if (line) {
+                                ctx.strokeStyle = color;
+                                ctx.lineWidth = line;
+                                ctx.stroke();
+                            } else {
+                                ctx.fillStyle = color;
+                                ctx.fill();
+                            }
+                        }
+
+                        const glow = ctx.createRadialGradient(
+                            x, y, 0,
+                            x, y, radius * 3.3
+                        );
+
+                        glow.addColorStop(0, "#ffda9d");
+                        glow.addColorStop(0.25, "#ab7564");
+                        glow.addColorStop(0.42, "#52435a");
+                        glow.addColorStop(0.64, "#26324b");
+                        glow.addColorStop(1, "#10192c");
+
+                        ctx.fillStyle = glow;
+                        ctx.fillRect(0, 0, width, height);
+
+                        // Stars
+
+                        const starCount = width * height / 640;
+
+                        for (let i = 0; i < starCount; i++) {
+                            const sx = random() * width;
+                            const sy = random() * height;
+
+                            if (!mobile && sx > width * 0.515) continue;
+
+                            circle(
+                                sx,
+                                sy,
+                                random() ** 4 * 1.25 + 0.25,
+                                "#fff1cb99"
+                            );
+                        }
+
+                        // Orbital rings
+
+                        const rings = [1.08, 1.16, 1.52, 1.58, 1.92];
+
+                        for (const ring of rings) {
+                            circle(
+                                x,
+                                y,
+                                radius * ring,
+                                "#ffda9a99",
+                                0.65
+                            );
+                        }
+
+                        // Lunar mansion divisions
+
+                        for (let i = 0; i < 168; i++) {
+                            const angle = i * TAU / 168;
+                            const cos = Math.cos(angle);
+                            const sin = Math.sin(angle);
+
+                            const length = radius *
+                                (i % 6 === 0 ? 1.51 : 1.2);
+
+                            ctx.beginPath();
+
+                            ctx.moveTo(
+                                x + cos * radius * 1.16,
+                                y + sin * radius * 1.16
+                            );
+
+                            ctx.lineTo(
+                                x + cos * length,
+                                y + sin * length
+                            );
+
+                            ctx.strokeStyle = "#ffda9a88";
+                            ctx.lineWidth = 0.65;
+                            ctx.stroke();
+
+                            if (i % 6 === 0) {
+                                circle(
+                                    x + cos * radius * 1.55,
+                                    y + sin * radius * 1.55,
+                                    radius * 0.017,
+                                    "#ffda9a"
+                                );
+                            }
+                        }
+
+                        // Outer stars
+
+                        for (let i = 0; i < 8; i++) {
+                            const angle = i * TAU / 8;
+
+                            ctx.save();
+
+                            ctx.translate(
+                                x + radius * 1.92 * Math.cos(angle),
+                                y + radius * 1.92 * Math.sin(angle)
+                            );
+
+                            ctx.beginPath();
+
+                            for (let j = 0; j < 8; j++) {
+                                const length = radius *
+                                    (j % 2 ? 0.018 : 0.08);
+
+                                ctx.lineTo(
+                                    length * Math.cos(j * TAU / 8),
+                                    length * Math.sin(j * TAU / 8)
+                                );
+                            }
+
+                            ctx.closePath();
+                            ctx.fillStyle = "#ffdda5";
+                            ctx.fill();
+
+                            ctx.restore();
+                        }
+
+                        // Moon
+
+                        circle(x, y, radius, "#ffdfaa");
+
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.arc(x, y, radius, 0, TAU);
+                        ctx.clip();
+
+                        for (let i = 0; i < 3400; i++) {
+                            const a = random() * 2 - 1;
+                            const b = random() * 2 - 1;
+
+                            const texture =
+                                Math.sin(7 * a + 3 * b) +
+                                Math.cos(b * 9 - a * 4) +
+                                a;
+
+                            circle(
+                                x + a * radius,
+                                y + b * radius,
+                                radius * random() ** 4 * 0.12,
+                                texture > 0.6
+                                    ? "#994e3020"
+                                    : "#ffffed12"
+                            );
+                        }
+
+                        ctx.restore();
+
+                        // Mountains
+
+                        const mountains = [
+                            "#926c65",
+                            "#695565",
+                            "#44435c",
+                            "#303850",
+                            "#1d2b42",
+                            "#0e182a"
+                        ];
+
+                        mountains.forEach((color, layer) => {
+                            let variation = 0;
+
+                            ctx.beginPath();
+                            ctx.moveTo(0, height);
+
+                            for (let i = 0; i <= width; i++) {
+                                const t = i / width;
+
+                                variation =
+                                    variation * 0.96 +
+                                    random() * 3 -
+                                    1.5;
+
+                                const elevation = radius * (
+                                    1.46 +
+                                    layer * 0.27 +
+                                    0.23 * Math.sin(14 * t + layer * 2) +
+                                    0.13 * Math.cos(29 * t + layer) -
+                                    Math.abs(i - x) / width * 1.1
+                                );
+
+                                ctx.lineTo(i, y + elevation + variation);
+                            }
+
+                            ctx.lineTo(width, height);
+                            ctx.closePath();
+
+                            ctx.fillStyle = color;
+                            ctx.fill();
+                        });
+
+                        // Blend landscape into the background
+
+                        const fade = mobile
+                            ? ctx.createLinearGradient(
+                                0,
+                                y + radius * 1.15,
+                                0,
+                                y + radius * 2.1
+                            )
+                            : ctx.createLinearGradient(
+                                width * 0.36,
+                                0,
+                                width * 0.56,
+                                0
+                            );
+
+                        fade.addColorStop(0, "#10192c00");
+                        fade.addColorStop(1, "#10192c");
+
+                        ctx.fillStyle = fade;
+                        ctx.fillRect(0, 0, width, height);
+
+                        // Fine grain
+
+                        const image = ctx.getImageData(
+                            0,
+                            0,
+                            canvas.width,
+                            canvas.height
+                        );
+
+                        for (let i = 0; i < image.data.length; i += 4) {
+                            const grain = (random() - 0.5) * 15;
+
+                            image.data[i] += grain;
+                            image.data[i + 1] += grain;
+                            image.data[i + 2] += grain;
+                        }
+
+                        ctx.putImageData(image, 0, 0);
+                    }
+
+                    let resizeTimer;
+
+                    window.addEventListener("resize", () => {
+                        clearTimeout(resizeTimer);
+                        resizeTimer = setTimeout(paintSky, 150);
+                    });
+
+                    paintSky();
+                })();
+    </script>
+
+    <!-- Birth chart application -->
+
+    <script>
+                (() => {
+                    "use strict";
+
+                    const $ = id => document.getElementById(id);
+
+                    const form = $("birthForm");
+                    const cityInput = $("birthplace");
+                    const suggestions = $("suggestions");
+                    const timezone = $("timezone");
+                    const manual = $("manualLocation");
+                    const unknownTime = $("unknownTime");
+                    const error = $("formError");
+                    const submitButton = $("submitButton");
+
+                    const RAD = Math.PI / 180;
+                    const HOUR = 3600000;
+
+                    const planets = [
+                        "Sun",
+                        "Moon",
+                        "Mercury",
+                        "Venus",
+                        "Mars",
+                        "Jupiter",
+                        "Saturn",
+                        "Uranus",
+                        "Neptune",
+                        "Pluto",
+                        "North Node",
+                        "South Node"
+                    ];
+
+                    const symbols = [
+                        "☉", "☽", "☿", "♀",
+                        "♂", "♃", "♄", "♅",
+                        "♆", "♇", "☊", "☋"
+                    ];
+
+                    const zodiacSymbols = [
+                        "♈", "♉", "♊", "♋",
+                        "♌", "♍", "♎", "♏",
+                        "♐", "♑", "♒", "♓"
+                    ];
+
+                    const planetMeanings = [
+                        "Your identity and sense of purpose",
+                        "Your emotional needs and instincts",
+                        "How you communicate and process information",
+                        "How you experience affection and attraction",
+                        "How you pursue goals and handle conflict",
+                        "Where you seek growth and opportunity",
+                        "How you approach discipline and responsibility",
+                        "Where you value freedom and independence",
+                        "Your imagination and intuitive side",
+                        "Where you experience deep transformation",
+                        "The qualities you are learning to develop",
+                        "The patterns that feel familiar and comfortable"
+                    ];
+
+                    const signQualities = [
+                        "direct, independent and willing to take initiative",
+                        "patient, grounded and focused on stability",
+                        "curious, adaptable and drawn to conversation",
+                        "protective, intuitive and emotionally receptive",
+                        "expressive, generous and creatively confident",
+                        "observant, practical and attentive to detail",
+                        "diplomatic, relationship-oriented and fair-minded",
+                        "private, perceptive and emotionally intense",
+                        "adventurous, candid and interested in discovery",
+                        "disciplined, thoughtful and ambitious",
+                        "independent, unconventional and community-minded",
+                        "imaginative, compassionate and sensitive"
+                    ];
+
+                    const houseMeanings = [
+                        "Identity, appearance and first impressions",
+                        "Money, possessions and personal values",
+                        "Communication, learning and siblings",
+                        "Home, family and emotional foundations",
+                        "Creativity, romance and personal enjoyment",
+                        "Daily routines, work and wellbeing",
+                        "Partnerships and close relationships",
+                        "Intimacy, shared resources and transformation",
+                        "Travel, higher education and personal beliefs",
+                        "Career, reputation and public life",
+                        "Friendships, community and future goals",
+                        "Solitude, reflection and the unconscious"
+                    ];
+
+                    const aspectTypes = [
+                        {
+                            angle: 0,
+                            name: "Conjunction",
+                            orb: 8,
+                            meaning: "These energies tend to operate together."
+                        },
+                        {
+                            angle: 60,
+                            name: "Sextile",
+                            orb: 5,
+                            meaning: "These qualities can support each other through intentional effort."
+                        },
+                        {
+                            angle: 90,
+                            name: "Square",
+                            orb: 7,
+                            meaning: "These needs can compete for attention and encourage growth."
+                        },
+                        {
+                            angle: 120,
+                            name: "Trine",
+                            orb: 7,
+                            meaning: "These qualities tend to flow together naturally."
+                        },
+                        {
+                            angle: 180,
+                            name: "Opposition",
+                            orb: 8,
+                            meaning: "Finding a balance between these needs may be an ongoing theme."
+                        }
+                    ];
+
+                    const wrap = value => ((value % 360) + 360) % 360;
+
+                    const signIndex = value => Math.floor(wrap(value) / 30);
+
+                    const mansionIndex = value =>
+                        Math.floor(wrap(value) * 28 / 360);
+
+                    const houseIndex = (value, rising) =>
+                        (signIndex(value) - signIndex(rising) + 12) % 12;
+
+                    const difference = (a, b) =>
+                        wrap(a - b + 180) - 180;
+
+                    let selectedCity = null;
+                    let searchTimer;
+                    let activeResult = -1;
+                    let searchResults = [];
+
+                    // Information dialog
+
+                    $("openInfo").addEventListener("click", () => {
+                        $("infoDialog").showModal();
+                    });
+
+                    $("closeInfo").addEventListener("click", () => {
+                        $("infoDialog").close();
+                    });
+
+                    // Birth date limit
+
+                    const today = new Date();
+
+                    $("birthDate").max = [
+                        today.getFullYear(),
+                        String(today.getMonth() + 1).padStart(2, "0"),
+                        String(today.getDate()).padStart(2, "0")
+                    ].join("-");
+
+                    // Check local dependencies
+
+                    const dataAvailable =
+                        typeof Astronomy !== "undefined" &&
+                        typeof cities !== "undefined" &&
+                        typeof regions !== "undefined" &&
+                        typeof signs !== "undefined" &&
+                        typeof names !== "undefined" &&
+                        typeof arabic !== "undefined" &&
+                        typeof notes !== "undefined" &&
+                        typeof sunText !== "undefined" &&
+                        typeof moonText !== "undefined";
+
+                    if (!dataAvailable) {
+                        error.textContent =
+                            "Hala could not load hala-data.js. " +
+                            "Make sure it is in the same folder as index.html.";
+
+                        submitButton.disabled = true;
+                    }
+
+                    // Time zones
+
+                    const zones = new Set(
+                        typeof Intl.supportedValuesOf === "function"
+                            ? Intl.supportedValuesOf("timeZone")
+                            : []
+                    );
+
+                    zones.add("UTC");
+
+                    if (dataAvailable) {
+                        for (const city of cities) {
+                            if (city[3]) zones.add(city[3]);
+                        }
+                    }
+
+                    const zoneFragment = document.createDocumentFragment();
+
+                    for (const zone of [...zones].sort()) {
+                        zoneFragment.append(
+                            new Option(zone.replaceAll("_", " "), zone)
+                        );
+                    }
+
+                    timezone.append(zoneFragment);
+
+                    // Location search
+
+                    function normalize(value) {
+                        return String(value || "")
+                            .normalize("NFD")
+                            .replace(/\p{M}/gu, "")
+                            .toLowerCase()
+                            .replace(/[^\p{L}\p{N}]+/gu, " ")
+                            .trim();
+                    }
+
+                    let cityIndex = null;
+
+                    function buildCityIndex() {
+                        if (cityIndex || !dataAvailable) return;
+
+                        const regionIndex = {};
+
+                        for (const key in regions) {
+                            regionIndex[key] = normalize(regions[key]);
+                        }
+
+                        cityIndex = cities.map(city => {
+                            const [label, , , , aliases, region] = city;
+
+                            const normalizedLabel = normalize(label);
+                            const cityName = normalize(label.split(",")[0]);
+
+                            const searchText = [
+                                normalizedLabel,
+                                normalize(aliases),
+                                regionIndex[region] || ""
+                            ].join(" ");
+
+                            return {
+                                city,
+                                cityName,
+                                normalizedLabel,
+                                searchText
+                            };
+                        });
+                    }
+
+                    function closeSuggestions() {
+                        suggestions.replaceChildren();
+
+                        cityInput.setAttribute("aria-expanded", "false");
+                        cityInput.removeAttribute("aria-activedescendant");
+
+                        activeResult = -1;
+                    }
+
+                    function selectCity(city) {
+                        clearTimeout(searchTimer);
+
+                        selectedCity = city;
+
+                        cityInput.value = city[0];
+                        $("latitude").value = city[1];
+                        $("longitude").value = city[2];
+
+                        timezone.value = city[3] || "";
+
+                        $("searchMessage").textContent =
+                            timezone.value
+                                ? "Birthplace and time zone selected."
+                                : "Please select the birthplace time zone.";
+
+                        closeSuggestions();
+                        resetOccurrence();
+                    }
+
+                    function searchCities(value) {
+                        const query = normalize(value);
+
+                        closeSuggestions();
+
+                        if (!dataAvailable || query.length < 2) {
+                            $("searchMessage").textContent =
+                                "Search by city, state or country.";
+
+                            return;
+                        }
+
+                        buildCityIndex();
+
+                        const words = query.split(" ");
+                        const matches = [];
+
+                        for (const entry of cityIndex) {
+                            const matchesAll = words.every(word =>
+                                entry.searchText.includes(word)
+                            );
+
+                            if (!matchesAll) continue;
+
+                            let rank = 5;
+
+                            if (entry.cityName === query) {
+                                rank = 0;
+                            } else if (entry.normalizedLabel === query) {
+                                rank = 1;
+                            } else if (entry.normalizedLabel.startsWith(query)) {
+                                rank = 2;
+                            } else if (entry.cityName.startsWith(words[0])) {
+                                rank = 3;
+                            } else if (entry.cityName.includes(words[0])) {
+                                rank = 4;
+                            }
+
+                            matches.push({
+                                city: entry.city,
+                                rank
+                            });
+                        }
+
+                        matches.sort((a, b) => a.rank - b.rank);
+
+                        searchResults = matches
+                            .slice(0, 12)
+                            .map(match => match.city);
+
+                        if (!searchResults.length) {
+                            $("searchMessage").textContent =
+                                "No matching city found. Try another spelling or enter coordinates manually.";
+
+                            return;
+                        }
+
+                        $("searchMessage").textContent =
+                            "Select your birthplace from the results.";
+
+                        const fragment = document.createDocumentFragment();
+
+                        searchResults.forEach((city, index) => {
+                            const button = document.createElement("button");
+
+                            button.type = "button";
+                            button.id = "city-result-" + index;
+                            button.setAttribute("role", "option");
+                            button.tabIndex = -1;
+
+                            const label = document.createElement("span");
+                            label.textContent = city[0];
+
+                            const zone = document.createElement("small");
+                            zone.textContent = (city[3] || "").replaceAll("_", " ");
+
+                            button.append(label, zone);
+
+                            button.addEventListener("click", () => {
+                                selectCity(city);
+                            });
+
+                            fragment.append(button);
+                        });
+
+                        suggestions.append(fragment);
+                        cityInput.setAttribute("aria-expanded", "true");
+                    }
+
+                    cityInput.addEventListener("input", () => {
+                        selectedCity = null;
+                        timezone.value = "";
+
+                        $("latitude").value = "";
+                        $("longitude").value = "";
+
+                        clearTimeout(searchTimer);
+                        closeSuggestions();
+
+                        searchTimer = setTimeout(() => {
+                            searchCities(cityInput.value);
+                        }, 180);
+                    });
+
+                    cityInput.addEventListener("keydown", event => {
+                        const options = [...suggestions.children];
+
+                        if (!options.length) return;
+
+                        if (event.key === "Escape") {
+                            closeSuggestions();
+                            return;
+                        }
+
+                        if (event.key === "Enter" && activeResult >= 0) {
+                            event.preventDefault();
+                            selectCity(searchResults[activeResult]);
+                            return;
+                        }
+
+                        if (
+                            event.key !== "ArrowDown" &&
+                            event.key !== "ArrowUp"
+                        ) return;
+
+                        event.preventDefault();
+
+                        const direction = event.key === "ArrowDown" ? 1 : -1;
+
+                        activeResult =
+                            (activeResult + direction + options.length)
+                            % options.length;
+
+                        options.forEach((option, index) => {
+                            const active = index === activeResult;
+
+                            option.classList.toggle("active", active);
+
+                            option.setAttribute(
+                                "aria-selected",
+                                String(active)
+                            );
+                        });
+
+                        const activeOption = options[activeResult];
+
+                        cityInput.setAttribute(
+                            "aria-activedescendant",
+                            activeOption.id
+                        );
+
+                        activeOption.scrollIntoView({
+                            block: "nearest"
+                        });
+                    });
+
+                    document.addEventListener("click", event => {
+                        if (!event.target.closest(".search-container")) {
+                            closeSuggestions();
+                        }
+                    });
+
+                    // Manual location and unknown birth time
+
+                    manual.addEventListener("change", () => {
+                        const enabled = manual.checked;
+
+                        $("coordinateFields").hidden = !enabled;
+                        $("cityField").hidden = enabled;
+
+                        cityInput.required = !enabled;
+                        cityInput.disabled = enabled;
+
+                        $("latitude").required = enabled;
+                        $("longitude").required = enabled;
+
+                        closeSuggestions();
+                    });
+
+                    unknownTime.addEventListener("change", () => {
+                        $("birthTime").disabled = unknownTime.checked;
+                        $("birthTime").required = !unknownTime.checked;
+
+                        resetOccurrence();
+                    });
+
+                    function resetOccurrence() {
+                        $("ambiguousField").hidden = true;
+                        $("timeOccurrence").value = "";
+                    }
+
+                    for (const id of ["birthDate", "birthTime", "timezone"]) {
+                        $(id).addEventListener("change", resetOccurrence);
+                    }
+
+                    // Convert a local birth time to UTC
+
+                    function getInstants(date, time, zone) {
+                        const formatter = new Intl.DateTimeFormat("sv-SE", {
+                            timeZone: zone,
+                            year: "numeric",
+                            month: "2-digit",
+                            day: "2-digit",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            second: "2-digit",
+                            hourCycle: "h23"
+                        });
+
+                        const base = Date.parse(date + "T00:00:00Z");
+
+                        function localTime(timestamp) {
+                            const parts = {};
+
+                            for (const part of formatter.formatToParts(timestamp)) {
+                                if (part.type !== "literal") {
+                                    parts[part.type] = Number(part.value);
+                                }
+                            }
+
+                            return Date.UTC(
+                                parts.year,
+                                parts.month - 1,
+                                parts.day,
+                                parts.hour,
+                                parts.minute,
+                                parts.second
+                            );
+                        }
+
+                        const offsets = new Set();
+
+                        for (const hour of [-24, 0, 12, 24, 48]) {
+                            const timestamp = base + hour * HOUR;
+
+                            offsets.add(
+                                localTime(timestamp) - timestamp
+                            );
+                        }
+
+                        const minutes = time
+                            ? [
+                                Number(time.slice(0, 2)) * 60 +
+                                Number(time.slice(3, 5))
+                            ]
+                            : Array.from(
+                                { length: 1440 },
+                                (_, index) => index
+                            );
+
+                        const results = [];
+
+                        for (const minute of minutes) {
+                            const expected = base + minute * 60000;
+
+                            for (const offset of offsets) {
+                                const utc = expected - offset;
+
+                                if (localTime(utc) === expected) {
+                                    results.push(utc);
+                                }
+                            }
+                        }
+
+                        return results.sort((a, b) => a - b);
+                    }
+
+                    // Planetary positions
+
+                    function getPositions(timestamp) {
+                        const date = new Date(timestamp);
+
+                        const centuries =
+                            (timestamp / 86400000 - 10957.5) / 36525;
+
+                        const positions = planets
+                            .slice(0, 10)
+                            .map(planet => {
+                                const vector = Astronomy.GeoVector(
+                                    planet,
+                                    date,
+                                    true
+                                );
+
+                                return Astronomy.Ecliptic(vector).elon;
+                            });
+
+                        const northNode = wrap(
+                            125.04452 -
+                            1934.136261 * centuries +
+                            0.0020708 * centuries ** 2 +
+                            centuries ** 3 / 450000
+                        );
+
+                        positions.push(
+                            northNode,
+                            wrap(northNode + 180)
+                        );
+
+                        return positions;
+                    }
+
+                    function getAngles(timestamp, latitude, longitude) {
+                        const date = new Date(timestamp);
+
+                        const sidereal =
+                            (15 * Astronomy.SiderealTime(date) + longitude)
+                            * RAD;
+
+                        const centuries =
+                            (timestamp / 86400000 - 10957.5) / 36525;
+
+                        const obliquity =
+                            (23.439291 - 0.0130042 * centuries) * RAD;
+
+                        const ascendant = wrap(
+                            Math.atan2(
+                                Math.cos(sidereal),
+                                -Math.sin(sidereal) * Math.cos(obliquity) -
+                                Math.tan(latitude * RAD) * Math.sin(obliquity)
+                            ) / RAD
+                        );
+
+                        const midheaven = wrap(
+                            Math.atan2(
+                                Math.sin(sidereal),
+                                Math.cos(sidereal) * Math.cos(obliquity)
+                            ) / RAD
+                        );
+
+                        return {
+                            ascendant,
+                            midheaven,
+                            descendant: wrap(ascendant + 180),
+                            ic: wrap(midheaven + 180)
+                        };
+                    }
+
+                    function formatPosition(value) {
+                        const minutes = Math.floor(
+                            (wrap(value) % 30) * 60
+                        );
+
+                        const degrees = Math.floor(minutes / 60);
+
+                        const remainder = String(
+                            minutes % 60
+                        ).padStart(2, "0");
+
+                        return signs[signIndex(value)] +
+                            " " + degrees + "°" + remainder + "′";
+                    }
+
+                    // Planetary aspects
+
+                    function getAspects(positions) {
+                        const results = [];
+
+                        for (let i = 0; i < 10; i++) {
+                            for (let j = i + 1; j < 10; j++) {
+                                const distance = Math.abs(
+                                    difference(positions[i], positions[j])
+                                );
+
+                                for (const aspect of aspectTypes) {
+                                    const orb = Math.abs(
+                                        distance - aspect.angle
+                                    );
+
+                                    if (orb <= aspect.orb) {
+                                        results.push({
+                                            first: i,
+                                            second: j,
+                                            aspect,
+                                            orb
+                                        });
+                                    }
+                                }
+                            }
+                        }
+
+                        return results.sort((a, b) => a.orb - b.orb);
+                    }
+
+                    // Chart wheel
+
+                    function createWheel(positions, rising, aspects) {
+                        const center = 260;
+
+                        function point(degrees, radius) {
+                            const angle =
+                                (180 - degrees + rising) * RAD;
+
+                            return [
+                                center + Math.cos(angle) * radius,
+                                center + Math.sin(angle) * radius
+                            ];
+                        }
+
+                        function line(start, end, color, width = 1) {
+                            return `
+                                <line
+                                    x1="${start[0]}"
+                                    y1="${start[1]}"
+                                    x2="${end[0]}"
+                                    y2="${end[1]}"
+                                    stroke="${color}"
+                                    stroke-width="${width}"
+                                />
+                            `;
+                        }
+
+                        function label(position, text, size, color) {
+                            return `
+                                <text
+                                    x="${position[0]}"
+                                    y="${position[1]}"
+                                    fill="${color}"
+                                    font-size="${size}"
+                                    text-anchor="middle"
+                                    dominant-baseline="middle">
+                                    ${text}
+                                </text>
+                            `;
+                        }
+
+                        let svg = `
+                            <svg
+                                class="chart-wheel"
+                                viewBox="0 0 520 520"
+                                role="img"
+                                aria-label="Natal chart wheel">
+
+                                <circle
+                                    cx="260"
+                                    cy="260"
+                                    r="250"
+                                    fill="#14213a"
+                                />
+                        `;
+
+                        for (const radius of [245, 205, 175, 112]) {
+                            svg += `
+                                <circle
+                                    cx="260"
+                                    cy="260"
+                                    r="${radius}"
+                                    fill="none"
+                                    stroke="#bba47b"
+                                    stroke-width="0.8"
+                                />
+                            `;
+                        }
+
+                        for (let i = 0; i < 12; i++) {
+                            const angle = i * 30;
+
+                            svg += line(
+                                point(angle, 112),
+                                point(angle, 245),
+                                "#64728b"
+                            );
+
+                            svg += label(
+                                point(angle + 15, 225),
+                                zodiacSymbols[i],
+                                20,
+                                "#ffda9a"
+                            );
+
+                            const houseNumber =
+                                (i - signIndex(rising) + 12) % 12 + 1;
+
+                            svg += label(
+                                point(angle + 15, 190),
+                                houseNumber,
+                                13,
+                                "#c1cfe4"
+                            );
+                        }
+
+                        for (let degree = 0; degree < 360; degree += 5) {
+                            svg += line(
+                                point(degree, 205),
+                                point(degree, degree % 30 ? 210 : 215),
+                                "#a99476",
+                                0.6
+                            );
+                        }
+
+                        for (const item of aspects) {
+                            const difficult =
+                                item.aspect.angle === 90 ||
+                                item.aspect.angle === 180;
+
+                            svg += line(
+                                point(positions[item.first], 110),
+                                point(positions[item.second], 110),
+                                difficult ? "#bc756e" : "#7cabc5",
+                                0.8
+                            );
+                        }
+
+                        const occupied = [];
+
+                        positions.forEach((position, index) => {
+                            let radius = 158;
+
+                            for (const previous of occupied) {
+                                const gap = Math.abs(
+                                    difference(position, previous.position)
+                                );
+
+                                if (
+                                    gap < 9 &&
+                                    Math.abs(radius - previous.radius) < 18
+                                ) {
+                                    radius -= 21;
+                                }
+                            }
+
+                            occupied.push({ position, radius });
+
+                            svg += line(
+                                point(position, 172),
+                                point(position, 164),
+                                "#ffda9a"
+                            );
+
+                            svg += label(
+                                point(position, radius),
+                                symbols[index],
+                                19,
+                                "#ede1d1"
+                            );
+                        });
+
+                        svg += label(
+                            [29, 260],
+                            "AC",
+                            12,
+                            "#ffda9a"
+                        );
+
+                        svg += "</svg>";
+
+                        return svg;
+                    }
+
+                    // Reading components
+
+                    function placement(label, value) {
+                        return `
+                            <div class="placement">
+                                <small>${label}</small>
+                                <strong>${value}</strong>
+                            </div>
+                        `;
+                    }
+
+                    function section(title, content) {
+                        return `
+                            <section class="reading-section">
+                                <h2>${title}</h2>
+                                ${content}
+                            </section>
+                        `;
+                    }
+
+                    function detail(title, content) {
+                        return `
+                            <details>
+                                <summary>${title}</summary>
+                                <p>${content}</p>
+                            </details>
+                        `;
+                    }
+
+                    function createTable(headers, rows) {
+                        return `
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            ${headers.map(header =>
+                                                `<th>${header}</th>`
+                                            ).join("")}
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        ${rows.map(row => `
+                                            <tr>
+                                                ${row.map(value =>
+                                                    `<td>${value}</td>`
+                                                ).join("")}
+                                            </tr>
+                                        `).join("")}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    }
+
+                    function lunarMansion(index) {
+                        return `
+                            <div class="mansion">
+                                <div class="arabic" lang="ar" dir="rtl">
+                                    ${arabic[index]}
+                                </div>
+
+                                <h3>${names[index]}</h3>
+
+                                <p>${notes[index]}</p>
+                            </div>
+                        `;
+                    }
+
+                    // Full birth chart reading
+
+                    function generateReading(timestamp, latitude, longitude) {
+                        const positions = getPositions(timestamp);
+
+                        const angles = getAngles(
+                            timestamp,
+                            latitude,
+                            longitude
+                        );
+
+                        const rising = angles.ascendant;
+                        const aspects = getAspects(positions);
+
+                        const sun = signIndex(positions[0]);
+                        const moon = signIndex(positions[1]);
+                        const asc = signIndex(rising);
+
+                        const mansion = mansionIndex(positions[1]);
+
+                        const earlier = getPositions(timestamp - HOUR);
+                        const later = getPositions(timestamp + HOUR);
+
+                        let html = `
+                            <h1>Your birth chart</h1>
+
+                            <p class="reading-intro">
+                                A closer look at your personality,
+                                emotional world and the patterns in your chart.
+                            </p>
+
+                            <div class="big-three">
+                                ${placement("Sun", signs[sun])}
+                                ${placement("Moon", signs[moon])}
+                                ${placement("Rising", signs[asc])}
+                            </div>
+                        `;
+
+                        html += createWheel(
+                            positions,
+                            rising,
+                            aspects
+                        );
+
+                        html += section(
+                            "Your big three",
+                            `
+                                <h3>Sun in ${signs[sun]}</h3>
+
+                                <p>
+                                    At your core, you tend to ${sunText[sun]}.
+                                    Your Sun describes the qualities you
+                                    naturally grow into over time.
+                                </p>
+
+                                <h3>Moon in ${signs[moon]}</h3>
+
+                                <p>
+                                    When life feels overwhelming, you may
+                                    find comfort in ${moonText[moon]}.
+                                    Your Moon describes what helps you
+                                    feel emotionally secure.
+                                </p>
+
+                                <h3>${signs[asc]} rising</h3>
+
+                                <p>
+                                    People may initially experience you
+                                    as ${signQualities[asc]}.
+                                    Your rising sign describes how you
+                                    approach unfamiliar situations.
+                                </p>
+                            `
+                        );
+
+                        html += section(
+                            "Your Arabic lunar mansion",
+                            `
+                                <p>
+                                    Your Moon falls in mansion
+                                    ${mansion + 1} of 28.
+                                </p>
+
+                                ${lunarMansion(mansion)}
+                            `
+                        );
+
+                        const planetRows = positions.map((value, index) => {
+                            const retrograde =
+                                index >= 2 &&
+                                index < 10 &&
+                                difference(later[index], earlier[index]) < 0;
+
+                            return [
+                                planets[index],
+                                formatPosition(value),
+                                houseIndex(value, rising) + 1,
+                                retrograde ? "Retrograde" : ""
+                            ];
+                        });
+
+                        html += section(
+                            "Planetary placements",
+                            createTable(
+                                ["Planet", "Position", "House", "Motion"],
+                                planetRows
+                            )
+                        );
+
+                        const interpretations = positions.map(
+                            (value, index) => {
+                                const sign = signIndex(value);
+                                const house = houseIndex(value, rising);
+
+                                return detail(
+                                    planets[index] + " in " + signs[sign],
+                                    planetMeanings[index] +
+                                    " may take on a " +
+                                    signQualities[sign] +
+                                    " quality. This placement falls in house " +
+                                    (house + 1) +
+                                    ", which relates to " +
+                                    houseMeanings[house].toLowerCase() +
+                                    "."
+                                );
+                            }
+                        );
+
+                        html += section(
+                            "What your placements mean",
+                            interpretations.join("")
+                        );
+
+                        const angleRows = [
+                            ["Ascendant", formatPosition(angles.ascendant)],
+                            ["Descendant", formatPosition(angles.descendant)],
+                            ["Midheaven", formatPosition(angles.midheaven)],
+                            ["Imum Coeli", formatPosition(angles.ic)]
+                        ];
+
+                        html += section(
+                            "Your chart angles",
+                            createTable(
+                                ["Angle", "Position"],
+                                angleRows
+                            )
+                        );
+
+                        const houses = houseMeanings.map((meaning, index) => {
+                            const sign = signs[(asc + index) % 12];
+
+                            const occupants = planets.filter(
+                                (_, planetIndex) =>
+                                    houseIndex(
+                                        positions[planetIndex],
+                                        rising
+                                    ) === index
+                            );
+
+                            const occupied = occupants.length
+                                ? "Placements here include " +
+                                  occupants.join(", ") + "."
+                                : "This house has no major planetary placements.";
+
+                            return detail(
+                                "House " + (index + 1) + " in " + sign,
+                                meaning + ". " + occupied
+                            );
+                        });
+
+                        html += section(
+                            "Your twelve houses",
+                            `
+                                <p>
+                                    Each house represents a different area
+                                    of your life. An empty house is still
+                                    part of your chart.
+                                </p>
+
+                                ${houses.join("")}
+                            `
+                        );
+
+                        const aspectDetails = aspects.map(item => {
+                            const first = planets[item.first];
+                            const second = planets[item.second];
+
+                            return detail(
+                                first + " " +
+                                item.aspect.name.toLowerCase() +
+                                " " + second,
+                                item.aspect.meaning +
+                                " The orb is " +
+                                item.orb.toFixed(1) + "°."
+                            );
+                        });
+
+                        html += section(
+                            "Planetary aspects",
+                            aspectDetails.length
+                                ? aspectDetails.join("")
+                                : "<p>No major aspects within the selected orbs.</p>"
+                        );
+
+                        const elementNames = [
+                            "Fire",
+                            "Earth",
+                            "Air",
+                            "Water"
+                        ];
+
+                        const modeNames = [
+                            "Cardinal",
+                            "Fixed",
+                            "Mutable"
+                        ];
+
+                        const elements = [0, 0, 0, 0];
+                        const modes = [0, 0, 0];
+
+                        positions.slice(0, 10).forEach(value => {
+                            const sign = signIndex(value);
+
+                            elements[sign % 4]++;
+                            modes[sign % 3]++;
+                        });
+
+                        html += section(
+                            "Your elemental balance",
+                            `
+                                <p>
+                                    This breakdown counts your ten planetary
+                                    placements across the four elements.
+                                </p>
+
+                                ${createTable(
+                                    ["Element", "Placements"],
+                                    elementNames.map((name, index) => [
+                                        name,
+                                        elements[index]
+                                    ])
+                                )}
+
+                                <p class="muted">
+                                    Fire relates to action, Earth to stability,
+                                    Air to ideas and Water to emotional awareness.
+                                </p>
+                            `
+                        );
+
+                        html += section(
+                            "Your modalities",
+                            `
+                                ${createTable(
+                                    ["Modality", "Placements"],
+                                    modeNames.map((name, index) => [
+                                        name,
+                                        modes[index]
+                                    ])
+                                )}
+
+                                <p class="muted">
+                                    Cardinal signs initiate, fixed signs
+                                    sustain and mutable signs adapt.
+                                </p>
+                            `
+                        );
+
+                        html += section(
+                            "Your relationships",
+                            `
+                                <p>
+                                    With Venus in ${signs[signIndex(positions[3])]},
+                                    your approach to affection may be
+                                    ${signQualities[signIndex(positions[3])]}.
+                                </p>
+
+                                <p>
+                                    Your seventh house begins in
+                                    ${signs[(asc + 6) % 12]}.
+                                    This can describe qualities you notice
+                                    or seek in close partnerships.
+                                </p>
+                            `
+                        );
+
+                        html += section(
+                            "Career and direction",
+                            `
+                                <p>
+                                    Your Midheaven is in
+                                    ${signs[signIndex(angles.midheaven)]}.
+                                    You may approach your public life in a
+                                    way that is
+                                    ${signQualities[signIndex(angles.midheaven)]}.
+                                </p>
+
+                                <p>
+                                    Your tenth whole sign house is in
+                                    ${signs[(asc + 9) % 12]}.
+                                    It describes another perspective on
+                                    ambition, recognition and responsibility.
+                                </p>
+                            `
+                        );
+
+                        html += section(
+                            "Your lunar nodes",
+                            `
+                                <h3>
+                                    North Node in
+                                    ${signs[signIndex(positions[10])]}
+                                </h3>
+
+                                <p>
+                                    This placement invites you to explore
+                                    qualities that are
+                                    ${signQualities[signIndex(positions[10])]}.
+                                </p>
+
+                                <h3>
+                                    South Node in
+                                    ${signs[signIndex(positions[11])]}
+                                </h3>
+
+                                <p>
+                                    You may already feel comfortable with
+                                    patterns that are
+                                    ${signQualities[signIndex(positions[11])]}.
+                                </p>
+                            `
+                        );
+
+                        return html;
+                    }
+
+                    // Reading for an unknown birth time
+
+                    function generatePartialReading(instants) {
+                        const samples = instants.filter(
+                            (_, index) => index % 15 === 0
+                        );
+
+                        const last = instants[instants.length - 1];
+
+                        if (samples[samples.length - 1] !== last) {
+                            samples.push(last);
+                        }
+
+                        const positions = samples.map(getPositions);
+
+                        const possibleSigns = planets.map((_, index) => {
+                            return [
+                                ...new Set(
+                                    positions.map(values =>
+                                        signIndex(values[index])
+                                    )
+                                )
+                            ];
+                        });
+
+                        const mansions = [
+                            ...new Set(
+                                positions.map(values =>
+                                    mansionIndex(values[1])
+                                )
+                            )
+                        ];
+
+                        let html = `
+                            <h1>Your birth chart</h1>
+
+                            <p class="reading-intro">
+                                Your birth time is unknown, so Hala has
+                                checked planetary placements throughout
+                                your birth date at 15-minute intervals.
+                            </p>
+
+                            <p class="muted">
+                                Your rising sign, houses and chart angles
+                                require a birth time and have been omitted.
+                            </p>
+                        `;
+
+                        const rows = planets.map((planet, index) => {
+                            return [
+                                planet,
+                                possibleSigns[index]
+                                    .map(sign => signs[sign])
+                                    .join(" or ")
+                            ];
+                        });
+
+                        html += section(
+                            "Your planetary placements",
+                            createTable(
+                                ["Planet", "Possible sign"],
+                                rows
+                            )
+                        );
+
+                        html += section(
+                            "Your Sun",
+                            possibleSigns[0].map(index => `
+                                <h3>${signs[index]}</h3>
+
+                                <p>
+                                    You may naturally ${sunText[index]}.
+                                </p>
+                            `).join("")
+                        );
+
+                        html += section(
+                            "Your Moon",
+                            possibleSigns[1].map(index => `
+                                <h3>${signs[index]}</h3>
+
+                                <p>
+                                    You may find emotional comfort in
+                                    ${moonText[index]}.
+                                </p>
+                            `).join("")
+                        );
+
+                        html += section(
+                            "Your Arabic lunar mansion",
+                            `
+                                <p>
+                                    ${mansions.length > 1
+                                        ? "The Moon changed mansions during your birth date."
+                                        : "The same mansion appeared throughout the sampled birth date."}
+                                </p>
+
+                                ${mansions.map(lunarMansion).join("")}
+                            `
+                        );
+
+                        html += section(
+                            "Your other placements",
+                            planets.slice(2).map((planet, offset) => {
+                                const index = offset + 2;
+
+                                const possible = possibleSigns[index];
+
+                                return detail(
+                                    planet + " in " +
+                                    possible.map(sign =>
+                                        signs[sign]
+                                    ).join(" or "),
+                                    planetMeanings[index] +
+                                    ". Possible qualities include " +
+                                    possible.map(sign =>
+                                        signQualities[sign]
+                                    ).join(", or ") +
+                                    "."
+                                );
+                            }).join("")
+                        );
+
+                        return html;
+                    }
+
+                    // Form submission
+
+                    form.addEventListener("submit", async event => {
+                        event.preventDefault();
+
+                        error.textContent = "";
+
+                        if (!dataAvailable) {
+                            error.textContent =
+                                "The local chart database could not be loaded.";
+
+                            return;
+                        }
+
+                        if (!manual.checked && !selectedCity) {
+                            error.textContent =
+                                "Please select your birthplace from the search results.";
+
+                            cityInput.focus();
+                            return;
+                        }
+
+                        const date = $("birthDate").value;
+
+                        const time = unknownTime.checked
+                            ? ""
+                            : $("birthTime").value;
+
+                        const zone = timezone.value;
+
+                        const latitude = manual.checked
+                            ? $("latitude").valueAsNumber
+                            : selectedCity[1];
+
+                        const longitude = manual.checked
+                            ? $("longitude").valueAsNumber
+                            : selectedCity[2];
+
+                        if (
+                            !Number.isFinite(latitude) ||
+                            !Number.isFinite(longitude) ||
+                            Math.abs(latitude) >= 90 ||
+                            Math.abs(longitude) > 180
+                        ) {
+                            error.textContent =
+                                "Please enter valid coordinates.";
+
+                            return;
+                        }
+
+                        submitButton.disabled = true;
+                        submitButton.textContent = "Calculating your chart...";
+
+                        try {
+                            await new Promise(resolve =>
+                                requestAnimationFrame(() =>
+                                    requestAnimationFrame(resolve)
+                                )
+                            );
+
+                            const instants = getInstants(date, time, zone);
+
+                            if (!instants.length) {
+                                throw new Error(
+                                    "This local time does not exist on the selected date. " +
+                                    "Check the time and time zone."
+                                );
+                            }
+
+                            let html;
+
+                            if (unknownTime.checked) {
+                                html = generatePartialReading(instants);
+                            } else {
+                                let timestamp = instants[0];
+
+                                if (instants.length > 1) {
+                                    $("ambiguousField").hidden = false;
+
+                                    const occurrence = $("timeOccurrence").value;
+
+                                    if (occurrence === "") {
+                                        throw new Error(
+                                            "This birth time occurred twice. " +
+                                            "Please select the correct occurrence."
+                                        );
+                                    }
+
+                                    timestamp = instants[Number(occurrence)];
+                                }
+
+                                html = generateReading(
+                                    timestamp,
+                                    latitude,
+                                    longitude
+                                );
+                            }
+
+                            $("reading").innerHTML = html;
+
+                            $("formSection").hidden = true;
+                            $("resultSection").hidden = false;
+
+                            document.body.classList.add("done");
+
+                            window.scrollTo({
+                                top: 0,
+                                behavior: "smooth"
+                            });
+                        } catch (exception) {
+                            console.error(exception);
+
+                            error.textContent =
+                                exception.message ||
+                                "Unable to calculate this chart. Check your birth details.";
+                        } finally {
+                            submitButton.disabled = false;
+                            submitButton.textContent = "Get my reading";
+                        }
+                    });
+
+                    // Edit and print
+
+                    $("editChart").addEventListener("click", () => {
+                        $("formSection").hidden = false;
+                        $("resultSection").hidden = true;
+
+                        document.body.classList.remove("done");
+
+                        window.dispatchEvent(new Event("resize"));
+
+                        window.scrollTo({
+                            top: 0,
+                            behavior: "smooth"
+                        });
+                    });
+
+                    $("printChart").addEventListener("click", () => {
+                        const closedDetails = [
+                            ...document.querySelectorAll("details:not([open])")
+                        ];
+
+                        closedDetails.forEach(item => {
+                            item.open = true;
+                        });
+
+                        window.addEventListener("afterprint", () => {
+                            closedDetails.forEach(item => {
+                                item.open = false;
+                            });
+                        }, { once: true });
+
+                        window.print();
+                    });
+                })();
+    </script>
+
+</body>
+
+</html>
