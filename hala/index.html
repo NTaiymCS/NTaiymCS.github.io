@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hala | Birth Chart</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        background: #10192c;
+        color: #faf0dc;
+        font: 16px/1.55 system-ui,sans-serif
+    }
+
+    canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1
+    }
+
+    header, footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 6%;
+        height: 95px
+    }
+
+    header {
+        border-bottom: 1px solid #ffffff24
+    }
+
+    strong {
+        font: 36px Georgia;
+        letter-spacing: -2px
+    }
+
+    b {
+        font: 28px Georgia;
+        color: #ecc897;
+        margin-left: 14px
+    }
+
+    button, a {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+        text-underline-offset: 5px
+    }
+
+    header button, footer {
+        font-size: 14px
+    }
+
+    header button {
+        border-bottom: 1px solid #cda773
+    }
+
+    main {
+        min-height: calc(100svh - 170px);
+        display: grid;
+        align-items: center;
+        padding: 55px 7% 55px 55%
+    }
+
+    section {
+        width: min(100%,465px)
+    }
+
+    small {
+        font-size: 12px;
+        letter-spacing: 2.6px;
+        text-transform: uppercase;
+        color: #edc690;
+        font-weight: 600
+    }
+
+    h1, h2, h3 {
+        font: normal clamp(45px,5.1vw,84px)/1.06 Georgia;
+        letter-spacing: -.045em;
+        margin: 16px 0
+    }
+
+    h2 {
+        font-size: 38px
+    }
+
+    h3 {
+        font-size: 26px
+    }
+
+    p {
+        color: #d1d3de;
+        margin: 14px 0 25px
+    }
+
+    label {
+        display: block;
+        font-size: 14px;
+        margin: 16px 0 6px
+    }
+
+    input, select {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        background: #151e32;
+        color: inherit;
+        color-scheme: dark;
+        font: 16px system-ui;
+        border: 1px solid #747887;
+        border-radius: 5px;
+        padding: 0 13px;
+        height: 48px
+    }
+
+        input:disabled {
+            opacity: .4
+        }
+
+        input[type=checkbox] {
+            display: inline;
+            width: 16px;
+            height: 16px;
+            vertical-align: -3px;
+            margin: 0 6px 0 0;
+            accent-color: #edc690
+        }
+
+    .row {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 16px
+    }
+
+        .row div {
+            min-width: 0
+        }
+
+    .submit {
+        display: block;
+        background: #efcd9a;
+        color: #13192a;
+        width: 100%;
+        padding: 14px;
+        border-radius: 5px;
+        margin: 24px 0 12px;
+        font-weight: 600
+    }
+
+        .submit:hover {
+            background: #ffe0b1
+        }
+
+    footer {
+        height: 75px;
+        color: #ede4d6
+    }
+
+    aside {
+        font-size: 13px;
+        color: #c1c5d2;
+        text-align: center
+    }
+
+    dialog {
+        background: #172339;
+        color: inherit;
+        border: 1px solid #98866b;
+        padding: 30px;
+        width: min(92%,500px)
+    }
+
+        dialog::backdrop {
+            background: #060b17bb
+        }
+
+    summary {
+        cursor: pointer;
+        padding: 12px 0
+    }
+
+    details {
+        border-top: 1px solid #ffffff40
+    }
+
+    em {
+        font-style: normal;
+        color: #efcd9a
+    }
+
+    #reading {
+        padding: 20px 0
+    }
+
+    @media(max-width:800px) {
+        header {
+            height: 69px
+        }
+
+        main {
+            display: block;
+            padding: clamp(245px,74vw,350px) 6% 30px;
+            min-height: 0
+        }
+
+        section {
+            margin: auto
+        }
+
+        canvas {
+            position: absolute;
+            height: 490px
+        }
+
+        h1 {
+            font-size: 45px
+        }
+
+        footer {
+            font-size: 13px
+        }
+
+        strong {
+            font-size: 30px
+        }
+    }
+</style>
+<canvas aria-hidden="true"></canvas>
+<header><strong>Hala <b lang="ar">هالة</b></strong><button onclick="info.showModal()">How it works</button></header>
+<main>
+    <section>
+        <form id="chart">
+            <small>Astrology</small>
+            <h1>Your birth chart</h1>
+            <p>Find the lunar mansion the Moon occupied when you were born and explore what it might say about you.</p>
+            <div class="row"><div><label for="dob">Birth date</label><input id="dob" type="date" required min="1900-01-01"></div><div><label for="clock">Birth time</label><input type="time" id="clock" required></div></div>
+            <label><input type="checkbox" id="unknown"> I don’t know my birth time</label>
+            <label for="zone">Birth time zone</label><select id="zone"></select>
+            <button class="submit">Get my reading</button>
+            <aside>Your birth details stay in this tab.</aside>
+        </form><div id="reading" hidden></div>
+    </section>
+</main>
+<footer><a href="https://ntaiymcs.github.io/">Nan Taiym · Portfolio</a><span lang="ar">منازل القمر</span></footer>
+<dialog id="info"><h2>Inside Hala</h2><p>Arabic sky watchers named 28 stations along the Moon’s path, called منازل القمر. Hala uses a modern approximation, dividing the tropical zodiac into 28 equal parts starting at Aries. These differ from the original star groups.</p><p>Choose the time zone of your birthplace. Your browser applies historical clock changes. Hala estimates the Sun and Moon’s positions from Earth’s center. Positions near a boundary can fall on either side.</p><p>This is a short chart without houses or a rising sign. The interpretations are original writing for reflection, not scientific predictions.</p><a href="https://ismi.mpiwg-berlin.mpg.de/static/resources/Muiniyya_2020_vol2/010-Muiniyya-vol2-book-2-ch3_EN.pdf#page=8" target="_blank" rel="noopener">Historical list of mansions</a><button class="submit" onclick="info.close()">Close</button></dialog>
+<script>
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),tau=Math.PI*2;
+function paint(){
+let w=canvas.clientWidth,h=canvas.clientHeight,m=w<=800,d=Math.min(devicePixelRatio,2),x=w*(m?.5:.275),y=m?Math.min(w*.37,175)+61:h*.47,r=m?Math.min(w*.185,88):Math.min(w*.115,h*.19),seed=82;
+canvas.width=w*d;canvas.height=h*d;c.scale(d,d)
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function disc(a,b,s,color,line=0){c.beginPath();c.arc(a,b,s,0,tau);if(line){c.strokeStyle=color;c.lineWidth=line;c.stroke()}else{c.fillStyle=color;c.fill()}}
+let glow=c.createRadialGradient(x,y,0,x,y,r*3.3);['#ffda9d','#ab7564','#52435a','#26324b','#10192c'].forEach((v,i)=>glow.addColorStop([0,.25,.42,.64,1][i],v));c.fillStyle=glow;c.fillRect(0,0,w,h)
+for(let i=0;i<w*h/640;i++){let a=rand()*w,b=rand()*h;if(a>w*.515&&!m)continue;disc(a,b,rand()**4*1.25+.25,'#fff1cb99')}
+for(let k of [1.08,1.16,1.52,1.58,1.92])disc(x,y,k*r,'#ffda9a99',.65)
+for(let i=0;i<168;i++){let t=i*tau/168,a=Math.cos(t),b=Math.sin(t);c.beginPath();c.moveTo(x+a*r*1.16,y+b*r*1.16);let l=r*(i%6?1.2:1.51);c.lineTo(x+a*l,y+b*l);c.stroke();if(i%6===0)disc(x+a*r*1.55,y+b*r*1.55,r*.017,'#ffda9a')}
+for(let i=0;i<8;i++){c.save();c.translate(x+r*1.92*Math.cos(i*tau/8),y+r*1.92*Math.sin(i*tau/8));c.fillStyle='#ffdda5';c.beginPath();for(let j=0;j<8;j++){let l=r*(j%2?.018:.08);c.lineTo(l*Math.cos(j*tau/8),l*Math.sin(j*tau/8))}c.fill();c.restore()}
+disc(x,y,r,'#ffdfaa');c.save();c.beginPath();c.arc(x,y,r,0,tau);c.clip()
+for(let i=0;i<3400;i++){let a=rand()*2-1,b=rand()*2-1;disc(x+a*r,y+b*r,r*rand()**4*.12,Math.sin(7*a+3*b)+Math.cos(b*9-a*4)+a>.6?'#994e3020':'#ffffed12')}
+c.restore()
+for(let k=0;k<6;k++){let f=0;c.beginPath();c.moveTo(0,h);for(let a=0;a<=w;a++){f=f*.96+rand()*3-1.5;let t=a/w;c.lineTo(a,y+r*(1.46+k*.27+.23*Math.sin(14*t+k*2)+.13*Math.cos(29*t+k)-Math.abs(a-x)/w*1.1)+f)}c.lineTo(w,h);c.fillStyle=['#926c65','#695565','#44435c','#303850','#1d2b42','#0e182a'][k];c.fill()}
+let fade=m?c.createLinearGradient(0,y+r*1.15,0,y+r*2.1):c.createLinearGradient(w*.36,0,w*.56,0);fade.addColorStop(0,'#10192c00');fade.addColorStop(1,'#10192c');c.fillStyle=fade;c.fillRect(0,0,w,h)
+let pix=c.getImageData(0,0,canvas.width,canvas.height);for(let i=0;i<pix.data.length;i+=4){let v=(rand()-.5)*15;for(let j=0;j<3;j++)pix.data[i+j]+=v}c.putImageData(pix,0,0)
+}
+paint();onresize=paint
+const names='Ash-Sharatayn|Al-Butayn|Ath-Thurayya|Ad-Dabaran|Al-Haq’a|Al-Han’a|Adh-Dhira’|An-Nathra|At-Tarf|Al-Jabha|Az-Zubra|As-Sarfa|Al-Awwa|As-Simak|Al-Ghafr|Az-Zubana|Al-Iklil|Al-Qalb|Ash-Shawla|An-Na’a’im|Al-Balda|Sa’d adh-Dhabih|Sa’d Bula’|Sa’d as-Su’ud|Sa’d al-Akhbiya|Al-Fargh al-Muqaddam|Al-Fargh al-Mu’akhkhar|Ar-Risha'.split('|')
+const arabic='الشرطان|البطين|الثريا|الدبران|الهقعة|الهنعة|الذراع|النثرة|الطرف|الجبهة|الزبرة|الصرفة|العواء|السماك|الغفر|الزبانا|الإكليل|القلب|الشولة|النعائم|البلدة|سعد الذابح|سعد بلع|سعد السعود|سعد الأخبية|الفرغ المقدم|الفرغ المؤخر|الرشاء'.split('|')
+const notes=[
+'You tend to make the first move. When a friend floats a trip, you’re already looking at dates. Leave a little room for someone else to decide where you go.',
+'You like to keep a new idea to yourself until it can stand up to questions. Who would you trust with the rough draft?',
+'You remember which two people at dinner should meet. You may be so busy making introductions that you forget to join the conversation.',
+'Once something catches your attention, you can follow it for years. Occasionally ask yourself whether the chase still feels good.',
+'You can see the finished version of a project before you start. Showing someone the messy middle might make it easier to finish.',
+'A familiar voice can settle you faster than advice. When you call someone after a long day, tell them if you just want company.',
+'You feel close to people when you’re doing something together. A long drive or a shared errand can open a conversation you’ve been putting off.',
+'You pick up on a shift in tone quickly. Before you spend an evening replaying a message, ask what the other person meant.',
+'You notice who goes quiet in a group. A small check-in later may mean more than drawing attention to them in the moment.',
+'You’re comfortable speaking for a group. When the stakes are personal, try saying what you want before finding a compromise.',
+'People may rely on you to keep things moving. If you’re tired of being the organizer, let someone else choose the next date and place.',
+'You can tell when a chapter is ending. Sometimes you start arranging the next one before anyone knows you’re leaving.',
+'You have an ear for what goes unsaid. Give people a chance to surprise you by asking an open question.',
+'You like to get good at one thing at a time. The people you admire most might enjoy seeing what you’re learning.',
+'Privacy comes naturally to you. Someone close may need a small sign that you’re still there when you take time alone.',
+'You keep track of who gives and who receives. When the balance feels off, ask for one specific thing you’ve been missing.',
+'You make occasions feel special by remembering the details. Let someone know which small traditions matter to you, too.',
+'You’d often prefer one honest conversation to a room full of easy company. Some people need a few ordinary afternoons to get there.',
+'You can find exactly the words that will end an argument. Give yourself a minute to decide how you want the next conversation to begin.',
+'You come alive when there’s a plan on the calendar. Think about which part you look forward to most and make it a weekly habit.',
+'You need stretches of unclaimed time to hear yourself think. Protect one evening before the week fills up.',
+'You’ll put your own plans aside for someone you love. Notice which favors you’re still thinking about days later.',
+'You often need to sleep on a difficult exchange. Saying when you’ll come back to it can make that pause easier for both of you.',
+'You’re quick to share a good lead. Think of the last opportunity you passed along and whether you wanted it for yourself.',
+'Your closest friendships often grow in quiet, familiar places. Inviting someone into your routine can say more than a big gesture.',
+'You enjoy getting a group started. Decide early which part you actually want to keep doing once everyone is on board.',
+'You remember the loose ends that others miss. Ask which ones still matter before spending your weekend tying them up.',
+'You often spot a connection between two things that seem unrelated. Walk someone through how you got there. They might see the next step.'
+]
+const signs='Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces'.split(' ')
+const sunText='take the lead when a decision is overdue|build something you can rely on|learn by talking through several possibilities|create a sense of home wherever you land|put your own unmistakable stamp on a project|make everyday things run more smoothly|find common ground between strong opinions|dig into the question everyone else avoids|seek out experiences that change your mind|turn a distant goal into a practical plan|question rules that have outlived their purpose|give shape to a feeling through imagination'.split('|')
+const moonText='a chance to act on your feelings|a familiar routine and physical comfort|a conversation that helps you sort things out|time with someone who knows your history|warm, specific appreciation|one small problem you can solve|a calm exchange with someone you trust|privacy until you’re ready to be honest|a change of scenery|a clear plan for tomorrow|some distance to think for yourself|music and uninterrupted time to drift'.split('|')
+function sky(ms){
+const t=(ms/86400000-10957.5)/36525,s=a=>Math.sin(a*Math.PI/180),norm=a=>(a%360+360)%360
+let L=218.31645+481267.88123*t-.00158*t*t,M=134.9634+477198.8675*t+.00874*t*t,D=297.85019+445267.1114*t-.00188*t*t,A=357.52911+35999.05029*t,F=93.2721+483202.01752*t
+let moon=norm(L+6.289*s(M)+1.274*s(2*D-M)+.658*s(2*D)+.214*s(2*M)-.186*s(A)-.114*s(2*F)+.059*s(2*D-2*M)+.057*s(2*D-A-M)+.053*s(2*D+M)+.046*s(2*D-A)+.041*s(M-A)-.035*s(D)-.03*s(M+A)+.015*s(2*D-2*F)-.012*s(2*F+M)+.011*s(2*F-M))
+let sun=norm(280.46646+36000.76983*t+1.9146*s(A)+.02*s(2*A)-.0057)
+return [Math.floor(moon*28/360),Math.floor(sun/30),Math.floor(moon/30)]
+}
+function instants(date,time,z){
+let fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),base=Date.parse(date+'T00:00Z'),local=t=>Date.parse(fmt.format(t).replace(' ','T')+'Z')
+let offsets=[...new Set([-24,0,12,24,48].map(h=>{let t=base+h*36e5;return local(t)-t}))]
+let result=[]
+for(let i of time?[Number(time.slice(0,2))*60+Number(time.slice(3))]:Array.from({length:1440},(_,i)=>i)){
+let n=base+i*60000
+for(let o of offsets)if(local(n-o)===n)result.push(n-o)
+}
+return result
+}
+const $=id=>document.getElementById(id)
+let zone=$('zone'),dob=$('dob'),clock=$('clock'),unknown=$('unknown'),form=$('chart'),out=$('reading')
+let here=Intl.DateTimeFormat().resolvedOptions().timeZone
+for(let z of new Set([here,'UTC',...Intl.supportedValuesOf('timeZone')]))zone.add(new Option(z.replaceAll('_',' ').replaceAll('/',' / '),z))
+dob.max=new Date().toLocaleDateString('sv-SE')
+unknown.onchange=()=>{clock.disabled=unknown.checked;dob.setCustomValidity('')}
+form.oninput=()=>dob.setCustomValidity('')
+form.onsubmit=e=>{
+e.preventDefault()
+let times=instants(dob.value,unknown.checked?'':clock.value,zone.value)
+if(!times.length||times[0]>Date.now()){dob.setCustomValidity(times.length?'Choose a birth time in the past.':'This local time was skipped. Check the clock change or time zone.');dob.reportValidity();return}
+let rows=times.map(sky),[mans,suns,moons]=[0,1,2].map(i=>[...new Set(rows.map(r=>r[i]))])
+out.innerHTML='<small>'+new Date(dob.value+'T12:00').toLocaleDateString('en-US',{dateStyle:'long'})+' · Your reading</small>'+
+(unknown.checked||times.length>1?'<p>'+(unknown.checked?'Across this birth date':'The clock repeated this time')+', '+(mans.length>1?'more than one lunar mansion is possible.':'the lunar mansion stays the same.')+' All possible placements from this estimate are shown.</p>':'')+
+mans.map(i=>'<h2>'+names[i]+' <b lang="ar">'+arabic[i]+'</b></h2><em>Lunar mansion '+(i+1)+' of 28</em><p>'+notes[i]+'</p>').join('')+
+suns.map(i=>'<details open><summary>Sun in '+signs[i]+'</summary><p>You tend to '+sunText[i]+'.</p></details>').join('')+
+moons.map(i=>'<details open><summary>Moon in '+signs[i]+'</summary><p>When you feel overwhelmed, you may find comfort in '+moonText[i]+'.</p></details>').join('')+
+'<button class="submit" id="edit">Edit birth details</button><center><button id="reset">Start a new reading</button></center>'
+form.hidden=true;out.hidden=false
+$('edit').onclick=()=>{form.hidden=false;out.hidden=true;dob.focus()}
+$('reset').onclick=()=>{form.reset();clock.disabled=false;$('edit').click();out.replaceChildren()}
+out.scrollIntoView({block:'nearest'})
+}
+</script>
+</html>

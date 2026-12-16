@@ -1,3 +1,5 @@
+/* General */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -23,6 +25,9 @@ a {
 img {
     max-width: 100%;
 }
+
+
+/* Header */
 
 .site-header {
     background: #513e32;
@@ -61,6 +66,9 @@ img {
         letter-spacing: 0.14em;
     }
 
+
+/* Navigation */
+
 .main-nav {
     display: flex;
     align-items: center;
@@ -94,6 +102,9 @@ img {
         color: #c5954d;
     }
 
+
+/* Main Page Layout */
+
 .page-container {
     width: min(1500px, 94%);
     margin: 32px auto;
@@ -116,6 +127,9 @@ img {
     gap: 24px;
 }
 
+
+/* Cards */
+
 .profile-card,
 .focus-card,
 .snapshot-card,
@@ -135,6 +149,9 @@ img {
 .quote-card {
     padding: 24px;
 }
+
+
+/* Profile */
 
 .profile-card {
     text-align: center;
@@ -176,6 +193,9 @@ img {
     margin-bottom: 22px;
 }
 
+
+/* Buttons */
+
 .resume-button,
 .outline-button {
     display: inline-flex;
@@ -208,6 +228,9 @@ img {
         color: #513e32;
     }
 
+
+/* Social Links */
+
 .social-links {
     display: flex;
     justify-content: center;
@@ -219,6 +242,9 @@ img {
     .social-links a:hover {
         color: #c5954d;
     }
+
+
+/* Section Headings */
 
 .section-heading {
     display: flex;
@@ -238,6 +264,9 @@ img {
     font-weight: 700;
     letter-spacing: 0.15em;
 }
+
+
+/* Areas of Focus */
 
 .focus-list {
     display: flex;
@@ -272,6 +301,9 @@ img {
     font-size: 0.76rem;
 }
 
+
+/* Wide Section Headings */
+
 .section-heading-wide {
     justify-content: space-between;
     align-items: flex-end;
@@ -290,6 +322,9 @@ img {
         font-size: 0.8rem;
         text-align: right;
     }
+
+
+/* Photo Slideshow */
 
 .photo-section {
     overflow: hidden;
@@ -324,6 +359,9 @@ img {
         display: block;
         background: #938079;
     }
+
+
+/* Photo Captions */
 
 .photo-caption {
     position: absolute;
@@ -360,6 +398,9 @@ img {
     font-size: 0.82rem;
 }
 
+
+/* Slideshow Controls */
+
 .slide-control {
     position: absolute;
     top: 50%;
@@ -389,6 +430,9 @@ img {
         right: 18px;
     }
 
+
+/* Slideshow Dots */
+
 .slide-dots {
     position: absolute;
     bottom: 14px;
@@ -414,6 +458,9 @@ img {
         background: #c5954d;
         opacity: 1;
     }
+
+
+/* Selected Projects */
 
 .projects-section {
     margin-top: 14px;
@@ -469,6 +516,9 @@ img {
     margin-bottom: 7px;
 }
 
+
+/* Project Tags */
+
 .project-tags {
     display: flex;
     flex-wrap: wrap;
@@ -492,12 +542,12 @@ img {
     font-weight: 700;
 }
 
-.project-link:hover {
-    color: #f2e9dc;
-}
+    .project-link:hover {
+        color: #f2e9dc;
+    }
 
-    font-size: 0.68rem;
-}
+
+/* Technical Snapshot */
 
 .snapshot-list {
     display: flex;
@@ -527,6 +577,9 @@ img {
         font-size: 0.8rem;
         font-weight: 500;
     }
+
+
+/* Engineering Focus */
 
 .skill-progress {
     margin-bottom: 20px;
@@ -560,6 +613,9 @@ img {
     border-radius: 10px;
 }
 
+
+/* Quote */
+
 .quote-card {
     text-align: center;
 }
@@ -584,6 +640,9 @@ img {
     font-size: 0.72rem;
 }
 
+
+/* Full Width Sections */
+
 .full-width-section {
     width: min(1500px, 94%);
     margin: 24px auto;
@@ -592,6 +651,9 @@ img {
     border-radius: 10px;
     padding: 28px;
 }
+
+
+/* Technical Skills */
 
 .skills-grid {
     display: grid;
@@ -611,6 +673,9 @@ img {
         margin-bottom: 14px;
     }
 
+
+/* Astrology */
+
 .astrology-heading {
     margin-bottom: 25px;
 }
@@ -629,6 +694,9 @@ img {
     margin-bottom: 28px;
 }
 
+
+/* Birth Chart */
+
 .astrology-chart {
     display: flex;
     align-items: center;
@@ -646,6 +714,9 @@ img {
         display: block;
         border-radius: 6px;
     }
+
+
+/* Astrology Details */
 
 .astrology-details {
     background: #604a3a;
@@ -676,6 +747,9 @@ img {
     color: #d8cbbb;
     font-size: 0.78rem;
 }
+
+
+/* Birth Chart Placements */
 
 .placement-list {
     display: grid;
@@ -710,6 +784,9 @@ img {
         margin-top: 2px;
     }
 
+
+/* Astrology Introduction */
+
 .astrology-intro {
     display: grid;
     grid-template-columns: 1fr 170px;
@@ -735,6 +812,9 @@ img {
             margin-bottom: 0;
         }
 
+
+/* Taurus Symbol */
+
 .astrology-symbol {
     min-height: 150px;
     background: #604a3a;
@@ -757,6 +837,9 @@ img {
         margin-top: 10px;
         font-size: 0.75rem;
     }
+
+
+/* Astrology Cards */
 
 .astrology-grid {
     display: grid;
@@ -790,6 +873,9 @@ img {
     font-size: 0.8rem;
 }
 
+
+/* Work Connections */
+
 .work-connection {
     margin-top: 16px;
     padding: 12px;
@@ -802,6 +888,9 @@ img {
     .work-connection strong {
         color: #c5954d;
     }
+
+
+/* Astrology Footer */
 
 .astrology-footer {
     margin-top: 20px;
@@ -830,6 +919,9 @@ img {
         color: #d8cbbb;
         font-size: 0.78rem;
     }
+
+
+/* Resume */
 
 .resume-section {
     padding: 35px;
@@ -866,6 +958,9 @@ img {
 .resume-button.large {
     padding: 13px 22px;
 }
+
+
+/* Footer */
 
 .site-footer {
     background: #513e32;
@@ -913,6 +1008,9 @@ img {
     font-size: 0.7rem;
 }
 
+
+/* Laptop and Smaller Desktop Screens */
+
 @media (max-width: 1200px) {
 
     .page-container {
@@ -929,6 +1027,9 @@ img {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+
+/* Tablet */
 
 @media (max-width: 900px) {
 
@@ -980,6 +1081,9 @@ img {
         min-height: 120px;
     }
 }
+
+
+/* Mobile */
 
 @media (max-width: 650px) {
 
