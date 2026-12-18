@@ -1,0 +1,1 @@
+HalaPlaces.receive("176-0",[["Saint-Pierre, St. Pierre & Miquelon",46.77914,-56.1773,"America/Miquelon","","PM.97502"],["Miquelon, Miquelon-Langlade, St. Pierre & Miquelon",47.0975,-56.38139,"America/Miquelon","","PM.97501"]]);

@@ -1,0 +1,1 @@
+HalaPlaces.receive("148-0",[["Brades, Saint Peter, Montserrat",16.79183,-62.21058,"America/Montserrat","بریدز","MS.03"],["Saint Peters, Saint Peter, Montserrat",16.7727,-62.21729,"America/Montserrat","","MS.03"],["Plymouth, Saint Anthony, Montserrat",16.70555,-62.21292,"America/Montserrat","بليموث","MS.01"]]);

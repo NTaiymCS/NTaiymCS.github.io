@@ -1,0 +1,1 @@
+HalaPlaces.receive("37-0",[["West Island, Cocos (Keeling) Islands",-12.15681,96.82251,"Indian/Cocos","","CC."]]);

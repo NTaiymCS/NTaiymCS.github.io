@@ -1,0 +1,1 @@
+HalaPlaces.receive("64-0",[["Laayoune, Western Sahara",27.1418,-13.18797,"Africa/El_Aaiun","العيون","EH."],["Dakhla, CE, Western Sahara",23.68477,-15.95798,"Africa/El_Aaiun","الداخلة","EH.CE"],["Bir Lehlou, Western Sahara",26.11917,-9.65252,"Africa/El_Aaiun","","EH."]]);

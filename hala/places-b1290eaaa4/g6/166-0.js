@@ -1,0 +1,1 @@
+HalaPlaces.receive("166-0",[["Alofi, Niue",-19.05451,-169.91768,"Pacific/Niue","الوفی","NU.00"]]);

@@ -1,0 +1,1 @@
+HalaPlaces.receive("194-0",[["Singapore, 01",1.28967,103.85007,"Asia/Singapore","سنغافورة","SG.01"],["Woodlands, 03, Singapore",1.43801,103.78877,"Asia/Singapore","","SG.03"]]);

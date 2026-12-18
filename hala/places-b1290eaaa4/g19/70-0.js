@@ -1,0 +1,1 @@
+HalaPlaces.receive("70-0",[["Stanley, Falkland Islands",-51.69382,-57.85701,"Atlantic/Stanley","استنلی، جزایر فالکلند","FK.00"],["Fox Bay, Falkland Islands",-51.95059,-60.08696,"Atlantic/Stanley","","FK."]]);

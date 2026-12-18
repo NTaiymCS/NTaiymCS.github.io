@@ -1,0 +1,1 @@
+HalaPlaces.receive("216-0",[["Atafu Village, Atafu, Tokelau",-8.54212,-172.51591,"Pacific/Fakaofo","","TK.A"],["Nukunonu, Tokelau",-9.20045,-171.84804,"Pacific/Fakaofo","","TK.N"],["Fale old settlement, Fakaofo, Tokelau",-9.38516,-171.24675,"Pacific/Fakaofo","","TK.F"]]);

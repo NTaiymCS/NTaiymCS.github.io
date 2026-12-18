@@ -1,0 +1,1 @@
+HalaPlaces.receive("137-0",[["Marigot, St. Martin",18.06819,-63.08302,"America/Marigot","ماریگاٹ","MF.00"]]);

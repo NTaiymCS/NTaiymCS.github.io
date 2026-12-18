@@ -1,0 +1,1 @@
+HalaPlaces.receive("177-0",[["Adamstown, Pitcairn Islands",-25.06597,-130.10147,"Pacific/Pitcairn","آدمزتاون","PN."]]);

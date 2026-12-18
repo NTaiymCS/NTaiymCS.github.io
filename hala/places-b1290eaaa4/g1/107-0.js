@@ -1,0 +1,1 @@
+HalaPlaces.receive("107-0",[["Saint Helier, St Helier, Jersey",49.18804,-2.10491,"Europe/Jersey","","JE.3237864"],["Le Hocq, St Clement, Jersey",49.16823,-2.06178,"Europe/Jersey","","JE.3237072"]]);

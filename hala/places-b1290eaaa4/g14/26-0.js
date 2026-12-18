@@ -1,0 +1,1 @@
+HalaPlaces.receive("26-0",[["Saint George, Bermuda",32.38167,-64.67806,"Atlantic/Bermuda","سنت جورج، برمودا","BM.06"],["Hamilton, Hamilton city, Bermuda",32.2949,-64.78303,"Atlantic/Bermuda","هاميلتون","BM.03"]]);

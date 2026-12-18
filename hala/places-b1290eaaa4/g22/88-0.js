@@ -1,0 +1,1 @@
+HalaPlaces.receive("88-0",[["Grytviken, South Georgia & South Sandwich Islands",-54.28111,-36.5092,"Atlantic/South_Georgia","","GS.00"]]);

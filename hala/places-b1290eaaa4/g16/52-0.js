@@ -1,0 +1,1 @@
+HalaPlaces.receive("52-0",[["Flying Fish Cove, Christmas Island",-10.42172,105.67912,"Indian/Christmas","فلائینگ فش کوو","CX.00"]]);

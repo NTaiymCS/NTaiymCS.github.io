@@ -1,0 +1,1 @@
+HalaPlaces.receive("51-0",[["Willemstad, Curaçao",12.1084,-68.93354,"America/Curacao","ويلمستاد","CW."],["Sint Michiel Liber, Curaçao",12.15,-68.98333,"America/Curacao","","CW.00"],["Barber, Curaçao",12.29014,-69.07389,"America/Curacao","","CW.00"],["Dorp Soto, Curaçao",12.27749,-69.1125,"America/Curacao","","CW.00"]]);

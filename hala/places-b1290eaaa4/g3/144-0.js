@@ -1,0 +1,1 @@
+HalaPlaces.receive("144-0",[["Macau, 02, Macao SAR China",22.20056,113.54611,"Asia/Macau","ئاۋمېن","MO.02"]]);

@@ -1,0 +1,1 @@
+HalaPlaces.receive("238-0",[["Mata-Utu, Uvea, Wallis & Futuna",-13.28163,-176.17453,"Pacific/Wallis","ماتا-اتو","WF.98613"],["Leava, Sigave, Wallis & Futuna",-14.29333,-178.15833,"Pacific/Wallis","","WF.98612"],["Alo, Wallis & Futuna",-14.31096,-178.11094,"Pacific/Wallis","","WF.98611"]]);

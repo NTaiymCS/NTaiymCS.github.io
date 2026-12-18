@@ -1,0 +1,1 @@
+HalaPlaces.receive("197-0",[["Longyearbyen, Svalbard, Svalbard & Jan Mayen",78.22334,15.64689,"Arctic/Longyearbyen","لانګیربین","SJ.21"],["Olonkinbyen, Jan Mayen, Svalbard & Jan Mayen",70.9221,-8.7187,"Arctic/Longyearbyen","اولونکنبین","SJ.22"]]);

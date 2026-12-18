@@ -1,0 +1,1 @@
+HalaPlaces.receive("145-0",[["Saipan, Northern Mariana Islands",15.21233,145.7545,"Pacific/Saipan","","MP.110"],["San Jose Village, Tinian, Northern Mariana Islands",14.96823,145.61998,"Pacific/Saipan","","MP.120"],["Capitol Hill, Northern Mariana Islands",15.21125,145.75058,"Pacific/Saipan","","MP."]]);

@@ -1,0 +1,1 @@
+HalaPlaces.receive("195-0",[["Jamestown, Saint Helena, St. Helena",-15.93872,-5.71675,"Atlantic/St_Helena","جيمس تاون","SH.02"],["Georgetown, Ascension, St. Helena",-7.92861,-14.41194,"Atlantic/St_Helena","جارج ٹاؤن، جزیرہ اسینشن","SH.01"],["Edinburgh of the Seven Seas, Tristan da Cunha, St. Helena",-37.06757,-12.31155,"Atlantic/St_Helena","سات سمندر کا ایڈنبرا","SH.03"]]);

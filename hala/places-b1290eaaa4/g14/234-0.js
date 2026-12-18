@@ -1,0 +1,1 @@
+HalaPlaces.receive("234-0",[["Road Town, British Virgin Islands",18.42693,-64.62079,"America/Tortola","رود تاون","VG.00"]]);

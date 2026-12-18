@@ -1,0 +1,1 @@
+HalaPlaces.receive("25-0",[["Gustavia, St. Barthélemy",17.89618,-62.84978,"America/St_Barthelemy","گوستاویا","BL.00"]]);

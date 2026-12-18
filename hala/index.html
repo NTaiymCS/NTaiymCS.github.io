@@ -663,6 +663,7 @@
                 break-inside: avoid;
             }
         }
+        #suggestions:not(:has(button)) { display: none; }
     </style>
 </head>
 
@@ -727,6 +728,10 @@
 
                 <div class="field" id="cityField">
 
+                    <label for="country">Birth country or territory</label>
+                    <select id="country" required style="margin-bottom:18px">
+                        <option value="">Select a country</option>
+                    </select>
                     <label for="birthplace">Birthplace</label>
 
                     <div class="search-container">
@@ -752,8 +757,11 @@
                     <p class="search-message"
                        id="searchMessage"
                        aria-live="polite">
-                        Search by city, state or country.
+                        Select a country, then search by city or region.
                     </p>
+                    <button type="button" class="secondary" id="extend" hidden>
+                        Include smaller towns and alternate names (38 MB)
+                    </button>
 
                 </div>
 
@@ -964,7 +972,8 @@
 
     <!-- Astronomy library, cities and interpretation data -->
 
-    <script src="./hala-data.js"></script>
+    <script src="./chart-core.js"></script>
+    <script src="./places.js"></script>
 
     <!-- Celestial landscape -->
 
@@ -1439,7 +1448,7 @@
 
                     if (!dataAvailable) {
                         error.textContent =
-                            "Hala could not load hala-data.js. " +
+                            "Hala could not load chart-core.js. " +
                             "Make sure it is in the same folder as index.html.";
 
                         submitButton.disabled = true;
@@ -1456,9 +1465,7 @@
                     zones.add("UTC");
 
                     if (dataAvailable) {
-                        for (const city of cities) {
-                            if (city[3]) zones.add(city[3]);
-                        }
+                        for (const zone of placeZones) zones.add(zone);
                     }
 
                     const zoneFragment = document.createDocumentFragment();
@@ -1532,6 +1539,10 @@
                         $("latitude").value = city[1];
                         $("longitude").value = city[2];
 
+                        if (city[3] && !zones.has(city[3])) {
+                            zones.add(city[3]);
+                            timezone.add(new Option(city[3].replaceAll("_", " "), city[3]));
+                        }
                         timezone.value = city[3] || "";
 
                         $("searchMessage").textContent =
@@ -1550,7 +1561,7 @@
 
                         if (!dataAvailable || query.length < 2) {
                             $("searchMessage").textContent =
-                                "Search by city, state or country.";
+                                "Type at least two characters.";
 
                             return;
                         }
@@ -1634,7 +1645,8 @@
 
                     cityInput.addEventListener("input", () => {
                         selectedCity = null;
-                        timezone.value = "";
+                        if (!cityInput.value) cityIndex = null;
+                timezone.value = "";
 
                         $("latitude").value = "";
                         $("longitude").value = "";
@@ -1642,6 +1654,7 @@
                         clearTimeout(searchTimer);
                         closeSuggestions();
 
+                        if (!cityInput.value) { $("searchMessage").textContent = "Type a city or region."; return; }
                         searchTimer = setTimeout(() => {
                             searchCities(cityInput.value);
                         }, 180);
@@ -1705,6 +1718,40 @@
                         }
                     });
 
+                    const extend = $("extend");
+                    let activeDownload;
+                    $("country").addEventListener("change", () => {
+                        activeDownload?.abort();
+                        extend.hidden = true;
+                        extend.disabled = false;
+                        cityIndex = null;
+                    });
+
+                    extend.addEventListener("click", async () => {
+                        const code = $("country").value;
+                        const controller = new AbortController();
+                        activeDownload = controller;
+                        extend.disabled = true;
+                        $("searchMessage").textContent = "Checking the extended list...";
+                        try {
+                            const extra = await extendedCities(code, controller.signal);
+                            if (controller.signal.aborted) return;
+                            const seen = new Set(extra.map(row => row.slice(0,3).join("|")));
+                            const unique = cities.filter(row => !seen.has(row.slice(0,3).join("|")));
+                            cities.length = 0;
+                            for (const row of extra) cities.push(row);
+                            for (const row of unique) cities.push(row);
+                            cityIndex = null;
+                            extend.hidden = true;
+                            if (!selectedCity && !manual.checked) searchCities(cityInput.value);
+                        } catch {
+                            if (!controller.signal.aborted) {
+                                $("searchMessage").textContent = "Extended list unavailable. Try again or enter coordinates.";
+                                extend.disabled = false;
+                            }
+                        }
+                    });
+
                     // Manual location and unknown birth time
 
                     manual.addEventListener("change", () => {
@@ -1714,7 +1761,8 @@
                         $("cityField").hidden = enabled;
 
                         cityInput.required = !enabled;
-                        cityInput.disabled = enabled;
+                        $("country").disabled = enabled;
+                        cityInput.disabled = enabled || !cities.length;
 
                         $("latitude").required = enabled;
                         $("longitude").required = enabled;

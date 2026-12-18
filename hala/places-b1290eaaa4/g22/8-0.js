@@ -1,0 +1,1 @@
+HalaPlaces.receive("8-0",[["McMurdo Station, Antarctica",-77.846,166.676,"Antarctica/McMurdo","قاعدة ماك موردو","AQ."]]);

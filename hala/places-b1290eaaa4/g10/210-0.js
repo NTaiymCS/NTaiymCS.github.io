@@ -1,0 +1,1 @@
+HalaPlaces.receive("210-0",[["Cockburn Town, Turks & Caicos Islands",21.46122,-71.14188,"America/Grand_Turk","کاک برن ٹاؤن","TC.00"],["Grand Turk, Turks & Caicos Islands",21.46643,-71.13598,"America/Grand_Turk","","TC."]]);

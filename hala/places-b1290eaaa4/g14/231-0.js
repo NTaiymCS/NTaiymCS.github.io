@@ -1,0 +1,1 @@
+HalaPlaces.receive("231-0",[["Vatican City",41.90268,12.45414,"Europe/Vatican","","VA."]]);

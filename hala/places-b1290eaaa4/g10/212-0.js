@@ -1,0 +1,1 @@
+HalaPlaces.receive("212-0",[["Port-aux-Français, Kerguelen, French Southern Territories",-49.34916,70.21937,"Indian/Kerguelen","Port-aux-Francais","TF.03"]]);

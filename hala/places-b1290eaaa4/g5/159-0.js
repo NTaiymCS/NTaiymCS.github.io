@@ -1,0 +1,1 @@
+HalaPlaces.receive("159-0",[["Kingston, Norfolk Island",-29.05459,167.96628,"Pacific/Norfolk","كينغستون","NF.00"]]);

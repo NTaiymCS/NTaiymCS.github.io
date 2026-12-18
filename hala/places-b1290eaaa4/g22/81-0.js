@@ -1,0 +1,1 @@
+HalaPlaces.receive("81-0",[["Gibraltar",36.14474,-5.35257,"Europe/Gibraltar","جبل طارق","GI.00"]]);

@@ -1,0 +1,1 @@
+HalaPlaces.receive("43-0",[["Avarua, Rarotonga, Cook Islands",-21.2075,-159.77545,"Pacific/Rarotonga","آواروآ","CK.11695425"],["Rarotonga, Cook Islands",-21.25003,-159.75,"Pacific/Rarotonga","","CK."]]);
